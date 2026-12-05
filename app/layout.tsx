@@ -8,7 +8,13 @@ export const metadata: Metadata = {
   icons: { icon: "/assets/oxilift.png" },
 };
 
-export const viewport: Viewport = { themeColor: "#fbfaf9" };
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbfaf9" },
+    { media: "(prefers-color-scheme: dark)", color: "#111214" },
+  ],
+};
 
 export default function Layout({ children }: { children: ReactNode }) {
   return <html lang="en"><body>{children}</body></html>;

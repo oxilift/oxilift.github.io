@@ -3,8 +3,17 @@
 import { useRef, type ModifierKey, type MouseEvent } from "react";
 
 const navigationModifiers: ModifierKey[] = ["Meta", "Control", "Shift", "Alt"];
-const screenshot = "/assets/library.png";
+const screenshots = { light: "/assets/library.png", dark: "/assets/library-dark.png" } as const;
 const description = "Oxilift lists each AppImage with its version, update source, and integration status.";
+
+function LibraryScreenshot({ priority }: { priority?: "high" }) {
+  return (
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcSet={screenshots.dark} />
+      <img src={screenshots.light} width={1100} height={750} fetchPriority={priority} alt={description} />
+    </picture>
+  );
+}
 
 export function LibraryPreview() {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -20,10 +29,14 @@ export function LibraryPreview() {
   return (
     <>
       <figure>
-        <a className="frame" href={screenshot} onClick={openPreview} aria-haspopup="dialog">
-          <img src={screenshot} width={1100} height={750} fetchPriority="high" alt={description} />
-          <span>View full-size screenshot</span>
-        </a>
+        <div className="frame">
+          <LibraryScreenshot priority="high" />
+          {Object.entries(screenshots).map(([theme, href]) => (
+            <a key={theme} className={theme + "-link"} href={href} onClick={openPreview} aria-haspopup="dialog">
+              View full-size screenshot
+            </a>
+          ))}
+        </div>
         <figcaption>A sample Oxilift library.</figcaption>
       </figure>
       <dialog ref={dialog} aria-labelledby="preview-title">
@@ -32,7 +45,7 @@ export function LibraryPreview() {
           <form method="dialog"><button autoFocus>Close</button></form>
         </div>
         <div className="preview-scroll" tabIndex={0} role="region" aria-label="Full-size screenshot">
-          <img src={screenshot} width={1100} height={750} alt={description} />
+          <LibraryScreenshot />
         </div>
       </dialog>
     </>
