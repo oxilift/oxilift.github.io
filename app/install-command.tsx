@@ -1,11 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 
 export function InstallCommand({ command }: { command: string }) {
   const [result, setResult] = useState<"idle" | "copied" | "denied">("idle");
 
+  useEffect(() => {
+    if (result !== "copied") return;
+    const timeout = window.setTimeout(() => setResult("idle"), 2000);
+    return () => window.clearTimeout(timeout);
+  }, [result]);
+
   async function copyCommand() {
+    setResult("idle");
     try {
       await navigator.clipboard.writeText(command);
       setResult("copied");
@@ -17,10 +24,12 @@ export function InstallCommand({ command }: { command: string }) {
   return (
     <>
       <div className="command-line">
-        <div className="command-scroll" role="region" aria-label="Terminal command" tabIndex={0}>
-          <code>{command}</code>
-        </div>
-        <button type="button" className="button" onClick={copyCommand} onBlur={() => setResult("idle")}>
+        <code>
+          {command.split(/(?<=\/)(?!\/)/).map((part, index) => (
+            <Fragment key={index}>{index > 0 && <wbr />}{part}</Fragment>
+          ))}
+        </code>
+        <button type="button" className="button" onClick={copyCommand}>
           {result === "copied" ? "Copied" : "Copy command"}
         </button>
       </div>

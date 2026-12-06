@@ -174,13 +174,6 @@ p { color: var(--body-text); }
   border-radius: .95rem;
 }
 
-.command-scroll {
-  overflow-x: auto;
-  padding-block: .4rem;
-  white-space: nowrap;
-}
-.command-scroll:focus-visible { outline-offset: -3px; }
-
 .command-line code {
   font-size: .9375rem;
   user-select: all;
