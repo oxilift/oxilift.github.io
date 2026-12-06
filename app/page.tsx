@@ -4,7 +4,8 @@ import { LibraryPreview } from "./library-preview";
 
 const repository = "https://github.com/Lucenx9/oxilift";
 const releases = repository + "/releases";
-const installCommand = `curl -fsSL ${releases}/latest/download/setup.sh | sh`;
+const installer = releases + "/latest/download/setup.sh";
+const installCommand = `curl -fsSL ${installer} | sh`;
 const importDemoVideo = "/assets/import-demo.mp4?v=ddeb993";
 
 const homepage = "https://oxilift.github.io/";
@@ -68,7 +69,7 @@ export default function Home() {
           <section className="quick-install" aria-labelledby="install">
             <div className="command-heading">
               <h2 id="install" tabIndex={-1}>Install on x86_64 Linux</h2>
-              <a href={releases + "/tag/v0.1.0"}>Release 0.1.0</a>
+              <a href={releases + "/latest"}>Latest release</a>
             </div>
             <InstallCommand command={installCommand} />
           </section>
@@ -127,8 +128,8 @@ export default function Home() {
           </div>
           <div>
             <h3>What the installer does</h3>
-            <p><a href={repository + "/blob/v0.1.0/setup.sh"}>The installer script</a> verifies the archive’s SHA-256 checksum, installs Oxilift in <code>~/.local</code> and adds
-              it to your app menu. If GTK or libadwaita is missing, it offers to install the packages with sudo.</p>
+            <p>The installer verifies the archive’s SHA-256 checksum, installs Oxilift in <code>~/.local</code> and adds
+              it to your app menu. If GTK or libadwaita is missing, it offers to install the packages with sudo. You can <a href={installer}>download setup.sh</a> to inspect it first.</p>
             <p>Manage automatic updates in <strong>Settings → Updates</strong>. Choose <strong>Restart to update</strong> when the next version is ready.</p>
             <a className="demo-link" href={repository + "#installing"}>Full installation guide</a>
           </div>

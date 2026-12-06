@@ -7,10 +7,12 @@ const captureRevision = "44e2285";
 const screenshots = {
   light: {
     full: `/assets/library.png?v=${captureRevision}`,
+    large: `/assets/library.webp?v=${captureRevision}`,
     small: `/assets/library-small.webp?v=${captureRevision}`,
   },
   dark: {
     full: `/assets/library-dark.png?v=${captureRevision}`,
+    large: `/assets/library-dark.webp?v=${captureRevision}`,
     small: `/assets/library-dark-small.webp?v=${captureRevision}`,
   },
 };
@@ -24,12 +26,12 @@ function LibraryScreenshot({ fullSize = false }: { fullSize?: boolean }) {
     <picture>
       <source
         media="(prefers-color-scheme: dark)"
-        srcSet={fullSize ? dark.full : `${dark.small} 720w, ${dark.full} 1100w`}
+        srcSet={fullSize ? dark.full : `${dark.small} 720w, ${dark.large} 1100w`}
         sizes={fullSize ? undefined : previewSizes}
       />
       <img
         src={light.full}
-        srcSet={fullSize ? undefined : `${light.small} 720w, ${light.full} 1100w`}
+        srcSet={fullSize ? undefined : `${light.small} 720w, ${light.large} 1100w`}
         sizes={fullSize ? undefined : previewSizes}
         width={1100}
         height={750}

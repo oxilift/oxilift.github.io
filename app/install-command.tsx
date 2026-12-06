@@ -1,16 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 
 export function InstallCommand({ command }: { command: string }) {
-  const [canCopy, setCanCopy] = useState(false);
   const [result, setResult] = useState<"idle" | "copied" | "denied">("idle");
 
   useEffect(() => {
-    setCanCopy(typeof navigator.clipboard?.writeText === "function");
-  }, []);
+    if (result !== "copied") return;
+    const timeout = window.setTimeout(() => setResult("idle"), 2000);
+    return () => window.clearTimeout(timeout);
+  }, [result]);
 
   async function copyCommand() {
+    setResult("idle");
     try {
       await navigator.clipboard.writeText(command);
       setResult("copied");
@@ -22,14 +24,14 @@ export function InstallCommand({ command }: { command: string }) {
   return (
     <>
       <div className="command-line">
-        <div className="command-scroll" role="region" aria-label="Terminal command" tabIndex={0}>
-          <code>{command}</code>
-        </div>
-        {canCopy && (
-          <button type="button" className="button" onClick={copyCommand} onBlur={() => setResult("idle")}>
-            {result === "copied" ? "Copied" : "Copy command"}
-          </button>
-        )}
+        <code>
+          {command.split(/(?<=\/)(?!\/)/).map((part, index) => (
+            <Fragment key={index}>{index > 0 && <wbr />}{part}</Fragment>
+          ))}
+        </code>
+        <button type="button" className="button" onClick={copyCommand}>
+          {result === "copied" ? "Copied" : "Copy command"}
+        </button>
       </div>
       <span role="status" className={result === "copied" ? "sr-only" : "copy-status"}>
         {result === "copied" && "Install command copied to clipboard."}
