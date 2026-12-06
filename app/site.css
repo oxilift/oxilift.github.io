@@ -149,7 +149,49 @@ p { color: var(--body-text); }
   text-wrap: balance;
 }
 
+.quick-install {
+  width: min(100%, 60rem);
+  min-width: 0;
+  text-align: start;
+}
+
+.command-heading, .command-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+}
+
+.command-heading { flex-wrap: wrap; }
+.command-heading h2 { font-size: 1.05rem; }
+.command-heading a { padding-block: .75rem; font-size: .9375rem; }
+
+.command-line {
+  padding: .5rem .5rem .5rem 1rem;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: .95rem;
+}
+
+.command-scroll {
+  overflow-x: auto;
+  padding-block: .4rem;
+  white-space: nowrap;
+}
+.command-scroll:focus-visible { outline-offset: -3px; }
+
+.command-line code {
+  font-size: .9375rem;
+  user-select: all;
+}
+
+.command-line .button { flex: none; min-inline-size: 9.5rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.copy-status { display: block; color: var(--accent); }
+.copy-status:not(:empty) { margin-top: .4rem; }
+
 .intro-actions {
+  margin-block-start: .45rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -268,11 +310,9 @@ p { color: var(--body-text); }
 .import-demo p { max-inline-size: 42ch; }
 
 .install {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1.25rem 2rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem clamp(2rem, 5vw, 4rem);
   padding: clamp(1.25rem, 4vw, 3rem);
   margin-block-end: clamp(2.25rem, 5vw, 4.5rem);
   border-radius: 1rem;
@@ -287,7 +327,9 @@ p { color: var(--body-text); }
   line-height: 1.12;
 }
 
-.install p { max-inline-size: 49ch; }
+.install h3 { margin: 0 0 .45rem; font-size: 1.25rem; }
+.install p + p { margin-block-start: .75rem; }
+.install .demo-link { margin-block-start: .4rem; }
 
 dialog {
   max-inline-size: calc(100% - 1.5rem);
@@ -362,13 +404,14 @@ dialog::backdrop {
   }
 
   .button:active {
-    transform: scale(.98);
+    transform: scale(.96);
     transition-duration: 0ms;
   }
 }
 
 @media (max-width: 42rem) {
-  .import-demo { grid-template-columns: 1fr; }
+  .install, .import-demo { grid-template-columns: 1fr; }
+  .command-line { flex-direction: column; align-items: stretch; padding: .75rem; gap: .75rem; }
   .features { grid-template-columns: 1fr; }
   .features li { padding: 1rem 0; }
   .features li + li {

@@ -1,7 +1,10 @@
+import { InstallCommand } from "./install-command";
 import { LibraryPreview } from "./library-preview";
 
 const repository = "https://github.com/Lucenx9/oxilift";
-const importDemoVideo = "/assets/import-demo.mp4";
+const releases = repository + "/releases";
+const installCommand = `curl -fsSL ${releases}/latest/download/setup.sh | sh`;
+const importDemoVideo = "/assets/import-demo.mp4?v=ddeb993";
 
 export default function Home() {
   return (
@@ -25,9 +28,16 @@ export default function Home() {
             Manage AppImages on Linux. Add them to your desktop menu, check
             for updates, and restore earlier versions.
           </p>
+          <section className="quick-install" aria-labelledby="install">
+            <div className="command-heading">
+              <h2 id="install" tabIndex={-1}>Install on x86_64 Linux</h2>
+              <a href={releases + "/tag/v0.1.0"}>Release 0.1.0</a>
+            </div>
+            <InstallCommand command={installCommand} />
+          </section>
           <div className="intro-actions">
-            <a className="button" href="#install">Install from source</a>
-            <a className="demo-link" href="#import-demo">Watch the import demo</a>
+            <a className="demo-link" href="#requirements">Requirements</a>
+            <a className="demo-link" href="#import-demo">Watch demo</a>
           </div>
         </section>
 
@@ -52,8 +62,8 @@ export default function Home() {
           <div>
             <h2 id="import-demo-title">See an AppImage import</h2>
             <p id="import-demo-description">
-              Oxilift finds Upscayl in a watched folder, shows its file details
-              and SHA-256 checksum, then installs it and opens the app’s overview.
+              Follow Upscayl from Downloads to the app menu. Oxilift shows its
+              AppImage details and SHA-256 checksum before you install it.
             </p>
           </div>
           <video
@@ -61,7 +71,7 @@ export default function Home() {
             aria-describedby="import-demo-description"
             width={1280}
             height={832}
-            poster="/assets/import-demo.webp"
+            poster="/assets/import-demo.webp?v=ddeb993"
             preload="none"
             controls
             playsInline
@@ -72,12 +82,19 @@ export default function Home() {
           </video>
         </section>
 
-        <section id="install" className="install">
+        <section className="install" aria-labelledby="requirements">
           <div>
-            <h2>Install Oxilift</h2>
-            <p>Oxilift is in development. You can build and install it from source on Linux.</p>
+            <h2 id="requirements" tabIndex={-1}>System requirements</h2>
+            <p>The binary runs on x86_64 Linux with glibc, GTK 4.14+ and libadwaita 1.5+,
+              including Ubuntu 24.04+ and Debian 13+. For Alpine or NixOS, <a href={repository + "#from-source"}>build from source</a>.</p>
           </div>
-          <a className="button" href={repository + "#from-source"}>Read the installation guide</a>
+          <div>
+            <h3>What the installer does</h3>
+            <p><a href={repository + "/blob/v0.1.0/setup.sh"}>The installer script</a> verifies the archive’s SHA-256 checksum, installs Oxilift in <code>~/.local</code> and adds
+              it to your app menu. If GTK or libadwaita is missing, it offers to install the packages with sudo.</p>
+            <p>Manage automatic updates in <strong>Settings → Updates</strong>. Choose <strong>Restart to update</strong> when the next version is ready.</p>
+            <a className="demo-link" href={repository + "#installing"}>Full installation guide</a>
+          </div>
         </section>
       </main>
 
