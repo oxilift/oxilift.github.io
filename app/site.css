@@ -314,7 +314,7 @@ p { color: var(--body-text); }
   scroll-margin-block: 1rem;
 }
 
-:is(.install, .import-demo) h2 {
+:is(.install, .import-demo, .update-guide) h2 {
   margin-block-end: .35rem;
   font-size: clamp(1.75rem, 1.25rem + 1.5vw, 2.75rem);
   letter-spacing: -.035em;
@@ -324,6 +324,53 @@ p { color: var(--body-text); }
 .install h3 { margin: 0 0 .45rem; font-size: 1.25rem; }
 .install p + p { margin-block-start: .75rem; }
 .install .demo-link { margin-block-start: .4rem; }
+
+.update-guide {
+  margin-block-end: clamp(2.25rem, 5vw, 4.5rem);
+  border-top: 1px solid var(--line);
+  padding-block-start: clamp(1.75rem, 4vw, 3rem);
+}
+.update-guide h2 { scroll-margin-block: 1rem; text-wrap: balance; }
+.guide-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+  gap: 1.25rem clamp(1.25rem, 4vw, 3.25rem);
+  margin-block: 1.5rem;
+}
+.guide-steps { margin: 0; padding-inline-start: 1.75rem; }
+.guide-steps li { padding-inline-start: .25rem; }
+.guide-steps li::marker { color: var(--accent); font-weight: 700; }
+.guide-steps li + li, .guide-settings p + h3 { margin-block-start: 1.25rem; }
+.update-guide h3 { margin: 0 0 .35rem; font-size: 1.125rem; line-height: 1.35; }
+.guide-screenshot { margin: 0; }
+.guide-screenshot img { display: block; width: 100%; height: auto; border-radius: .65rem; }
+.guide-screenshot a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .9375rem; }
+.update-guide details { border-bottom: 1px solid var(--line); }
+.update-guide details:first-of-type { border-top: 1px solid var(--line); }
+.update-guide summary { padding-block: .9rem; font-weight: 650; cursor: pointer; }
+.update-guide summary::marker { color: var(--accent); }
+.update-guide details > p { max-inline-size: 68ch; margin-block: 0 1.25rem; }
+.guide-settings p + p { margin-block-start: .75rem; }
+
+.source-guide {
+  margin-block: 1.5rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.source-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 22rem);
+  align-items: center;
+  gap: 1.25rem 3rem;
+}
+.source-intro img { display: block; width: 100%; height: auto; border-radius: .65rem; }
+.source-intro h3 { font-size: clamp(1.375rem, 2.5vw, 2rem); line-height: 1.2; scroll-margin-block: 1rem; }
+.source-guide h4 { margin: 1.5rem 0 .35rem; font-size: 1.125rem; }
+.source-guide p { max-inline-size: 72ch; }
+.source-guide p + p { margin-block-start: .65rem; }
+.source-guide .command-line { max-inline-size: 58rem; margin-block: .8rem; }
 
 dialog {
   max-inline-size: calc(100% - 1.5rem);
@@ -404,7 +451,7 @@ dialog::backdrop {
 }
 
 @media (max-width: 42rem) {
-  .install, .import-demo, .features { grid-template-columns: minmax(0, 1fr); }
+  .install, .import-demo, .features, .guide-spread, .source-intro { grid-template-columns: minmax(0, 1fr); }
   .wrap { --gutter: min(1.125rem, 5vw); }
   .install { padding-inline: min(1.25rem, 6vw); }
   .install h2 { hyphens: auto; }

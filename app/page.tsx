@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { InstallCommand } from "./install-command";
+import { CopyLine } from "./copy-line";
 import { LibraryPreview } from "./library-preview";
+import { UpdateGuide } from "./update-guide";
 
 const repository = "https://github.com/Lucenx9/oxilift";
 const releases = repository + "/releases";
@@ -55,6 +56,7 @@ export default function Home() {
         </a>
         <nav className="site-nav" aria-label="Main navigation">
           <a href="#install">Install</a>
+          <a href="#update-guide">Update guide</a>
           <a href={repository}>GitHub</a>
         </nav>
       </header>
@@ -71,7 +73,7 @@ export default function Home() {
               <h2 id="install" tabIndex={-1}>Install on x86_64 Linux</h2>
               <a href={releases + "/latest"}>Latest release</a>
             </div>
-            <InstallCommand command={installCommand} />
+            <CopyLine text={installCommand} label="command" />
           </section>
           <div className="intro-actions">
             <a className="demo-link" href="#requirements">Requirements</a>
@@ -119,6 +121,8 @@ export default function Home() {
             <a href={importDemoVideo}>Open the import demo video</a>
           </video>
         </section>
+
+        <UpdateGuide />
 
         <section className="install" aria-labelledby="requirements">
           <div>
