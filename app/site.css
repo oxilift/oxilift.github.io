@@ -423,6 +423,10 @@ dialog::backdrop {
   }
 }
 
+@media (scripting: none) {
+  .command-line .button { display: none; }
+}
+
 @media (forced-colors: active) {
   .button { border-color: ButtonText; }
 }
