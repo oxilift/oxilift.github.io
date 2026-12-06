@@ -1,9 +1,20 @@
 import { CopyLine } from "./copy-line";
 
-function GuideScreenshot({ file, alt, label }: { file: string; alt: string; label: string }) {
+type GuideScreenshotProps = {
+  file: string;
+  alt: string;
+  label: string;
+  compact?: { file: string; width: number; height: number };
+};
+
+function GuideScreenshot({ file, alt, label, compact }: GuideScreenshotProps) {
   return (
     <figure className="guide-screenshot">
-      <img src={file} alt={alt} width={1100} height={750} loading="lazy" />
+      <picture>
+        {compact && <source media="(max-width: 42rem)" srcSet={compact.file}
+          width={compact.width} height={compact.height} />}
+        <img src={file} alt={alt} width={1100} height={750} loading="lazy" />
+      </picture>
       <figcaption><a href={file}>View {label} at full size</a></figcaption>
     </figure>
   );
@@ -13,6 +24,11 @@ export function UpdateGuide() {
   return (
     <section className="update-guide" aria-labelledby="update-guide">
       <h2 id="update-guide" tabIndex={-1}>How to update your AppImages</h2>
+      <nav className="guide-links" aria-label="Update guide topics">
+        <a href="#update-sources">Set an update source</a>
+        <a href="#rollback">Roll back an app</a>
+        <a href="#automatic-updates">Automatic updates</a>
+      </nav>
       <div className="guide-spread">
         <ol className="guide-steps">
           <li>
@@ -34,35 +50,40 @@ export function UpdateGuide() {
           </li>
         </ol>
         <GuideScreenshot file="/assets/appimage-updates.webp" label="the Updates screen"
-          alt="Updates lists FreeCAD and Krita with an Update button beside each and an Update 2 apps button above them." />
+          compact={{ file: "/assets/freecad-update-row.webp", width: 1104, height: 244 }}
+          alt="FreeCAD shows its installed and available versions, download size and GitHub source beside the Update button." />
       </div>
 
       <section className="source-guide" aria-labelledby="update-sources">
-        <div className="source-intro">
-          <div>
-            <h3 id="update-sources" tabIndex={-1}>My AppImage has no update source. What do I paste?</h3>
-            <p>In <strong>Updates</strong>, expand <strong>Not checked automatically</strong>. If
-              Oxilift suggests the publisher’s official repository, choose <strong>Use GitHub</strong>.
-              Otherwise choose <strong>Set source…</strong>. The field takes a line of text that tells
-              Oxilift where to find future releases. Choose the example that fits your app below.</p>
-          </div>
-          <img src="/assets/update-source.webp" width={378} height={276} loading="lazy"
-            alt="The Update source dialog, with the text field above Cancel and Save." />
-        </div>
+        <h3 id="update-sources" tabIndex={-1}>My AppImage has no update source. What do I paste?</h3>
+        <nav className="guide-links" aria-label="Choose a download source">
+          <a href="#github-releases">GitHub releases</a>
+          <a href="#zsync-link">.zsync link</a>
+          <a href="#download-only">Download only</a>
+        </nav>
+        <p>In <strong>Updates</strong>, expand <strong>Not checked automatically</strong>. If
+          Oxilift suggests the publisher’s official repository, choose <strong>Use GitHub</strong>.
+          To enter a source yourself, choose <strong>Set source…</strong>.</p>
 
-        <h4>The publisher has GitHub releases</h4>
-        <p>Open the project’s latest stable release and expand <strong>Assets</strong>.
-          Find the AppImage for your processor. Build one line with four parts separated by
-          vertical bars: <code>github|owner|repository|filename</code>.</p>
-        <p>For example, the <a href="https://github.com/neovim/neovim/releases/latest">Neovim release</a> is
-          under <code>neovim/neovim</code>. Its x86_64 file is <code>nvim-linux-x86_64.appimage</code>.
-          For that build of Neovim, paste this whole line:</p>
+        <h4 id="github-releases" tabIndex={-1}>The publisher has GitHub releases</h4>
+        <div className="github-example">
+          <div>
+            <p>Open the project’s latest stable release and expand <strong>Assets</strong>.
+              Find the AppImage for your processor. Build one line with four parts separated by
+              vertical bars: <code>github|owner|repository|filename</code>.</p>
+            <p>For example, the <a href="https://github.com/neovim/neovim/releases/latest">Neovim release</a> is
+              under <code>neovim/neovim</code>. Its x86_64 file is <code>nvim-linux-x86_64.appimage</code>.
+              Paste the line below into <strong>Update source</strong>, then choose <strong>Save</strong>.</p>
+          </div>
+          <img src="/assets/update-source.webp?v=neovim" width={700} height={198} loading="lazy"
+            alt="The Update source field filled with the Neovim x86_64 source, ready to save." />
+        </div>
         <CopyLine text="github|neovim|neovim|nvim-linux-x86_64.appimage" label="source" />
         <p>For another app, use its own owner, repository and filename. Preserve capital letters and
           architecture. If the filename includes a version, replace just the version with <code>*</code>.
           For example, <code>MyApp-2.4.1-x86_64.AppImage</code> becomes <code>MyApp-*-x86_64.AppImage</code>.</p>
 
-        <h4>The publisher provides a .zsync update link</h4>
+        <h4 id="zsync-link" tabIndex={-1}>The publisher provides a .zsync update link</h4>
         <p>Copy the publisher’s HTTPS link to the <code>.zsync</code> file that tracks new versions
           for your architecture. Put <code>zsync|</code> immediately before the URL.
           Here is the full line for Krita’s stable x86_64 AppImage:</p>
@@ -74,7 +95,7 @@ export function UpdateGuide() {
           If no matching file is found, check the spelling, architecture and filename against the release assets.
           To undo a custom source, open it again, clear the field and save.</p>
 
-        <h4>What if there’s only a download button?</h4>
+        <h4 id="download-only" tabIndex={-1}>What if there’s only a download button?</h4>
         <p>If the publisher offers only individual AppImage downloads, leave the source empty.
           Download the new AppImage from the publisher and open it with <strong>Add AppImage</strong>.
           When Oxilift recognizes the installed app, review it and choose <strong>Install update</strong>.
@@ -82,7 +103,7 @@ export function UpdateGuide() {
       </section>
       <details>
         <summary>How do I roll back an AppImage?</summary>
-        <p>Close the AppImage. In <strong>Library</strong>, open its <strong>Details</strong> and select
+        <p id="rollback" tabIndex={-1}>Close the AppImage. In <strong>Library</strong>, open its <strong>Details</strong> and select
           the <strong>Versions</strong> tab. Under <strong>Versions &amp; rollback</strong>,
           choose <strong>Roll back</strong> beside a kept version. Launch the app again to use it.</p>
       </details>
@@ -90,7 +111,7 @@ export function UpdateGuide() {
         <summary>How do automatic updates work for AppImages and Oxilift?</summary>
         <div className="guide-spread">
           <div className="guide-settings">
-            <h3>For your AppImages</h3>
+            <h3 id="automatic-updates" tabIndex={-1}>For your AppImages</h3>
             <p>In <strong>Settings → Updates</strong>, choose how often to check. Under <strong>When updates are found</strong>,
               choose whether to get a notification, review downloaded updates before installing them, or install automatically.
               Turn on <strong>Skip on metered connections</strong> to save bandwidth.</p>
