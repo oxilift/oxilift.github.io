@@ -149,6 +149,21 @@ p { color: var(--body-text); }
   text-wrap: balance;
 }
 
+.intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem 1.25rem;
+}
+
+.demo-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  font-weight: 600;
+}
+
 .button {
   display: inline-flex;
   align-items: center;
@@ -232,6 +247,26 @@ p { color: var(--body-text); }
 
 .features p { max-inline-size: 35ch; }
 
+.import-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 3.25rem);
+  margin-block-end: clamp(2.25rem, 5vw, 4.5rem);
+  scroll-margin-block: 1rem;
+}
+
+.import-demo video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280 / 832;
+  border-radius: .75rem;
+  background: var(--stage);
+}
+
+.import-demo p { max-inline-size: 42ch; }
+
 .install {
   display: flex;
   align-items: center;
@@ -245,7 +280,7 @@ p { color: var(--body-text); }
   scroll-margin-block: 1rem;
 }
 
-.install h2 {
+:is(.install, .import-demo) h2 {
   margin-block-end: .35rem;
   font-size: clamp(1.75rem, 1.25rem + 1.5vw, 2.75rem);
   letter-spacing: -.035em;
@@ -317,6 +352,7 @@ dialog::backdrop {
   .site-nav a:hover,
   .site-footer a:hover { text-decoration: underline; }
 
+  .demo-link:hover,
   .library-caption a:hover { text-decoration-thickness: .14em; }
 }
 
@@ -332,6 +368,7 @@ dialog::backdrop {
 }
 
 @media (max-width: 42rem) {
+  .import-demo { grid-template-columns: 1fr; }
   .features { grid-template-columns: 1fr; }
   .features li { padding: 1rem 0; }
   .features li + li {
