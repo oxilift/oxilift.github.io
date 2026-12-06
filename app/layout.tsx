@@ -3,8 +3,6 @@ import type { ReactNode } from "react";
 import "./site.css";
 
 export const metadata: Metadata = {
-  title: "Oxilift · AppImage manager for Linux",
-  description: "Manage your AppImages on Linux. Add apps to your desktop menu, check for updates, and restore earlier versions with Oxilift.",
   icons: { icon: "/assets/oxilift.png" },
 };
 
