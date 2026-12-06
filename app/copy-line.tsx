@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useState } from "react";
 
-export function InstallCommand({ command }: { command: string }) {
+export function CopyLine({ text, label }: { text: string; label: "command" | "source" }) {
   const [result, setResult] = useState<"idle" | "copied" | "denied">("idle");
 
   useEffect(() => {
@@ -11,10 +11,10 @@ export function InstallCommand({ command }: { command: string }) {
     return () => window.clearTimeout(timeout);
   }, [result]);
 
-  async function copyCommand() {
+  async function copyText() {
     setResult("idle");
     try {
-      await navigator.clipboard.writeText(command);
+      await navigator.clipboard.writeText(text);
       setResult("copied");
     } catch {
       setResult("denied");
@@ -25,17 +25,17 @@ export function InstallCommand({ command }: { command: string }) {
     <>
       <div className="command-line">
         <code>
-          {command.split(/(?<=\/)(?!\/)/).map((part, index) => (
+          {text.split(/(?<=[/|])(?!\/)/).map((part, index) => (
             <Fragment key={index}>{index > 0 && <wbr />}{part}</Fragment>
           ))}
         </code>
-        <button type="button" className="button" onClick={copyCommand}>
-          {result === "copied" ? "Copied" : "Copy command"}
+        <button type="button" className="button" onClick={copyText}>
+          {result === "copied" ? "Copied" : `Copy ${label}`}
         </button>
       </div>
       <span role="status" className={result === "copied" ? "sr-only" : "copy-status"}>
-        {result === "copied" && "Install command copied to clipboard."}
-        {result === "denied" && "Select the command and copy it manually."}
+        {result === "copied" && `${label === "command" ? "Install command" : "Update source"} copied to clipboard.`}
+        {result === "denied" && `Select the ${label} and copy it manually.`}
       </span>
     </>
   );
