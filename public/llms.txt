@@ -1,0 +1,15 @@
+# Oxilift
+
+> Oxilift is a native AppImage manager for Linux. It inspects AppImages before installation, integrates them into the desktop menu, checks for updates and can restore previous versions.
+
+## Installation and releases
+
+- [Installation and usage guide](https://raw.githubusercontent.com/Lucenx9/oxilift/main/README.md): Binary installation, supported distributions, source builds, automatic updates and removal.
+- [Latest stable release](https://github.com/Lucenx9/oxilift/releases/latest): Release notes, x86_64 archive, checksum and installer.
+- [Published installer source](https://github.com/Lucenx9/oxilift/releases/latest/download/setup.sh): The shell script distributed with the latest stable release.
+
+## Project documentation
+
+- [Design decisions](https://raw.githubusercontent.com/Lucenx9/oxilift/main/docs/DECISIONS.md): How inspection, desktop integration, updates, rollback and removal work.
+- [Verification and remaining work](https://raw.githubusercontent.com/Lucenx9/oxilift/main/docs/PROGRESS.md): Project status and known limitations.
+- [Security policy](https://raw.githubusercontent.com/Lucenx9/oxilift/main/SECURITY.md): How to report a vulnerability privately.

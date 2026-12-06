@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { InstallCommand } from "./install-command";
 import { LibraryPreview } from "./library-preview";
 
@@ -6,9 +7,45 @@ const releases = repository + "/releases";
 const installCommand = `curl -fsSL ${releases}/latest/download/setup.sh | sh`;
 const importDemoVideo = "/assets/import-demo.mp4?v=ddeb993";
 
+const homepage = "https://oxilift.github.io/";
+const title = "Oxilift · AppImage manager for Linux";
+const description = "Install Oxilift, a native Linux AppImage manager. Add AppImages to your desktop menu, check for updates and roll back to earlier versions.";
+const screenshot = new URL("assets/library.png", homepage).href;
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: homepage },
+  openGraph: {
+    type: "website",
+    siteName: "Oxilift",
+    url: homepage,
+    title,
+    description,
+    images: [{ url: screenshot, width: 1100, height: 750, alt: "The Oxilift AppImage library" }],
+  },
+  twitter: { card: "summary_large_image" },
+};
+
+const application = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Oxilift",
+  url: homepage,
+  description,
+  operatingSystem: "Linux",
+  applicationCategory: "UtilitiesApplication",
+  screenshot,
+  installUrl: homepage + "#install",
+  license: repository + "/blob/main/LICENSE",
+  isAccessibleForFree: true,
+};
+
 export default function Home() {
   return (
     <>
+      <link rel="describedby" href="/llms.txt" />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(application).replace(/</g, "\\u003c") }} />
       <a className="skip-link" href="#headline">Skip to content</a>
       <header className="site-header wrap">
         <a className="brand" href="/">
@@ -25,8 +62,8 @@ export default function Home() {
         <section className="intro">
           <h1 id="headline" tabIndex={-1}>Your AppImages in one place.</h1>
           <p>
-            Manage AppImages on Linux. Add them to your desktop menu, check
-            for updates, and restore earlier versions.
+            Oxilift is a native AppImage manager for Linux. Add apps to your
+            desktop menu, check for updates, and restore earlier versions.
           </p>
           <section className="quick-install" aria-labelledby="install">
             <div className="command-heading">
