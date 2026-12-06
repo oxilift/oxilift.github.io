@@ -1,6 +1,7 @@
 import { LibraryPreview } from "./library-preview";
 
 const repository = "https://github.com/Lucenx9/oxilift";
+const importDemoVideo = "/assets/import-demo.mp4";
 
 export default function Home() {
   return (
@@ -24,7 +25,10 @@ export default function Home() {
             Manage AppImages on Linux. Add them to your desktop menu, check
             for updates, and restore earlier versions.
           </p>
-          <a className="button" href="#install">Install from source</a>
+          <div className="intro-actions">
+            <a className="button" href="#install">Install from source</a>
+            <a className="demo-link" href="#import-demo">Watch the import demo</a>
+          </div>
         </section>
 
         <LibraryPreview />
@@ -43,6 +47,30 @@ export default function Home() {
             <p>Switch back to a version you kept when an update causes problems.</p>
           </li>
         </ul>
+
+        <section id="import-demo" className="import-demo">
+          <div>
+            <h2 id="import-demo-title">See an AppImage import</h2>
+            <p id="import-demo-description">
+              Oxilift finds Upscayl in a watched folder, shows its file details
+              and SHA-256 checksum, then installs it and opens the app’s overview.
+            </p>
+          </div>
+          <video
+            aria-labelledby="import-demo-title"
+            aria-describedby="import-demo-description"
+            width={1280}
+            height={832}
+            poster="/assets/import-demo.webp"
+            preload="none"
+            controls
+            playsInline
+            {...{ loading: "lazy" }}
+          >
+            <source src={importDemoVideo} type="video/mp4" />
+            <a href={importDemoVideo}>Open the import demo video</a>
+          </video>
+        </section>
 
         <section id="install" className="install">
           <div>

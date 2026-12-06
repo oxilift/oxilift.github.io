@@ -3,11 +3,18 @@
 import { useRef, useState, type ModifierKey, type MouseEvent } from "react";
 
 const navigationModifiers: ModifierKey[] = ["Meta", "Control", "Shift", "Alt"];
+const captureRevision = "44e2285";
 const screenshots = {
-  light: { full: "/assets/library.png", small: "/assets/library-small.webp" },
-  dark: { full: "/assets/library-dark.png", small: "/assets/library-dark-small.webp" },
+  light: {
+    full: `/assets/library.png?v=${captureRevision}`,
+    small: `/assets/library-small.webp?v=${captureRevision}`,
+  },
+  dark: {
+    full: `/assets/library-dark.png?v=${captureRevision}`,
+    small: `/assets/library-dark-small.webp?v=${captureRevision}`,
+  },
 };
-const description = "Oxilift lists each AppImage with its version, update source, and desktop menu status.";
+const description = "The Oxilift library lists installed AppImages alongside files ready to import from watched folders.";
 const previewSizes = "(min-width: 62rem) 55rem, 90vw";
 
 function LibraryScreenshot({ fullSize = false }: { fullSize?: boolean }) {
