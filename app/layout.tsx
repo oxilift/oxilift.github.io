@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import "./site.css";
 
 export const metadata: Metadata = {
+  other: { "text-scale": "scale" },
   icons: { icon: "/assets/oxilift.png" },
 };
 
