@@ -1,3 +1,4 @@
+import { capture } from "./capture";
 import { CopyLine } from "./copy-line";
 
 type GuideScreenshotProps = {
@@ -13,7 +14,7 @@ function GuideScreenshot({ file, alt, label, compact }: GuideScreenshotProps) {
       <picture>
         {compact && <source media="(max-width: 42rem)" srcSet={compact.file}
           width={compact.width} height={compact.height} />}
-        <img src={file} alt={alt} width={1100} height={750} loading="lazy" />
+        <img src={file} alt={alt} width={1280} height={832} loading="lazy" />
       </picture>
       <figcaption><a href={file}>View {label} at full size</a></figcaption>
     </figure>
@@ -49,9 +50,9 @@ export function UpdateGuide() {
               The next launch uses the new version.</p>
           </li>
         </ol>
-        <GuideScreenshot file="/assets/appimage-updates.webp" label="the Updates screen"
-          compact={{ file: "/assets/freecad-update-row.webp", width: 1104, height: 244 }}
-          alt="FreeCAD shows its installed and available versions, download size and GitHub source beside the Update button." />
+        <GuideScreenshot file={capture("appimage-updates.webp")} label="the Updates screen"
+          compact={{ file: capture("appimage-update-rows.webp"), width: 594, height: 185 }}
+          alt="Obsidian and Krita each show the installed and available versions, download size, source and an Update button." />
       </div>
 
       <section className="source-guide" aria-labelledby="update-sources">
@@ -75,7 +76,7 @@ export function UpdateGuide() {
               under <code>neovim/neovim</code>. Its x86_64 file is <code>nvim-linux-x86_64.appimage</code>.
               Paste the line below into <strong>Update source</strong>, then choose <strong>Save</strong>.</p>
           </div>
-          <img src="/assets/update-source.webp?v=neovim" width={700} height={198} loading="lazy"
+          <img src={capture("update-source.webp")} width={398} height={209} loading="lazy"
             alt="The Update source field filled with the Neovim x86_64 source, ready to save." />
         </div>
         <CopyLine text="github|neovim|neovim|nvim-linux-x86_64.appimage" label="source" />
@@ -121,7 +122,7 @@ export function UpdateGuide() {
               Choose <strong>Restart to update</strong> next to Settings when a new release is ready.</p>
             <p>To update manually or repair that installation, run the <a href="#install">install command</a> again.</p>
           </div>
-          <GuideScreenshot file="/assets/update-settings.webp" label="update settings"
+          <GuideScreenshot file={capture("update-settings.webp")} label="update settings"
             alt="Settings → Updates shows the check interval and AppImage installation policy, with a separate Update Oxilift automatically switch." />
         </div>
       </details>
