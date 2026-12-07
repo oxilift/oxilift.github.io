@@ -1,8 +1,18 @@
 "use client";
 
-import { useRef, useState, type ModifierKey, type MouseEvent } from "react";
+import { useRef, useState, type ModifierKey, type MouseEvent, type PointerEvent } from "react";
 
 const navigationModifiers: ModifierKey[] = ["Meta", "Control", "Shift", "Alt"];
+
+function isOutsideDialog(event: PointerEvent<HTMLDialogElement>, element: HTMLDialogElement) {
+  const rect = element.getBoundingClientRect();
+  return (
+    event.clientX < rect.left ||
+    event.clientX > rect.right ||
+    event.clientY < rect.top ||
+    event.clientY > rect.bottom
+  );
+}
 const captureRevision = "44e2285";
 const screenshots = {
   light: {
@@ -44,6 +54,7 @@ function LibraryScreenshot({ fullSize = false }: { fullSize?: boolean }) {
 
 export function LibraryPreview() {
   const dialog = useRef<HTMLDialogElement>(null);
+  const pressedOutside = useRef(false);
   const [hasOpened, setHasOpened] = useState(false);
 
   function openPreview(event: MouseEvent<HTMLAnchorElement>) {
@@ -53,6 +64,19 @@ export function LibraryPreview() {
     event.preventDefault();
     setHasOpened(true);
     dialog.current.showModal();
+  }
+
+  function handleDialogPointerDown(event: PointerEvent<HTMLDialogElement>) {
+    if ("closedBy" in HTMLDialogElement.prototype) return;
+    pressedOutside.current = isOutsideDialog(event, event.currentTarget);
+  }
+
+  function handleDialogPointerUp(event: PointerEvent<HTMLDialogElement>) {
+    if ("closedBy" in HTMLDialogElement.prototype) return;
+    if (pressedOutside.current && isOutsideDialog(event, event.currentTarget)) {
+      event.currentTarget.close();
+    }
+    pressedOutside.current = false;
   }
 
   return (
@@ -71,7 +95,13 @@ export function LibraryPreview() {
         </figcaption>
       </figure>
 
-      <dialog ref={dialog} aria-labelledby="preview-title" closedby="any">
+      <dialog
+        ref={dialog}
+        aria-labelledby="preview-title"
+        closedby="any"
+        onPointerDown={handleDialogPointerDown}
+        onPointerUp={handleDialogPointerUp}
+      >
         <div className="preview-toolbar">
           <h2 id="preview-title">Oxilift library</h2>
           <form method="dialog">
