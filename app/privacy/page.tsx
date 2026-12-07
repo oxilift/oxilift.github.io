@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Privacy · Oxilift",
-  description: "How the Oxilift website handles personal data and how to exercise your privacy rights.",
+  description: "Privacy information for the Oxilift desktop app, website, and support.",
   alternates: { canonical: "https://oxilift.github.io/privacy/" },
 };
 
@@ -23,7 +23,22 @@ export default function Privacy() {
 
       <main className="privacy-notice wrap">
         <h1 id="privacy-title" tabIndex={-1}>Privacy</h1>
-        <p>Lucenx9 runs the Oxilift website at oxilift.github.io. This notice covers visits to that website.</p>
+        <p>Lucenx9 maintains Oxilift and runs this website. This notice covers the desktop app, website, and support.</p>
+
+        <section>
+          <h2>Desktop app</h2>
+          <p>Oxilift stores your library, settings, and update history on your device. It sends no usage analytics.</p>
+          <p>
+            Oxilift checks for updates daily by default. It connects directly to GitHub and to the update servers for
+            your apps. Those services receive your IP address and the details of each request. When an app has no known
+            update source, Oxilift sends its name to GitHub to look for one. If you configure a GitHub token, Oxilift
+            stores it on your device and uses it to authenticate GitHub API requests.
+          </p>
+          <p>
+            To turn off scheduled checks, go to <strong>Settings → Updates</strong> and set <strong>Check automatically</strong>{" "}
+            to <strong>Never</strong>.
+          </p>
+        </section>
 
         <section>
           <h2>Visits to the website</h2>
@@ -40,9 +55,23 @@ export default function Privacy() {
         </section>
 
         <section>
+          <h2>Support and bug reports</h2>
+          <p>
+            If you contact us, Lucenx9 uses your contact details and the information you share to respond and maintain
+            Oxilift. Where the GDPR applies, the basis is our legitimate interest in providing support and fixing bugs.
+            Email is handled through <a href="https://proton.me/mail/privacy-policy">Proton Mail</a>. Private messages
+            are kept as long as needed to resolve and follow up on the request or as required by law.
+          </p>
+          <p>
+            GitHub issues are public and may remain in the project history. Diagnostic reports are saved locally when
+            you export them. Check for local paths and other details you want to keep private before sharing a report.
+          </p>
+        </section>
+
+        <section>
           <h2>Privacy contact and your rights</h2>
           <p>
-            For privacy questions or requests about this website, email Lucenx9 at{" "}
+            For privacy questions or to exercise your rights with Oxilift, email Lucenx9 at{" "}
             <a href="mailto:oxilift@proton.me">oxilift@proton.me</a>.
           </p>
           <p>
