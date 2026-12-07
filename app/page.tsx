@@ -145,6 +145,7 @@ export default function Home() {
       <footer className="site-footer wrap">
         <a href={repository + "/blob/main/LICENSE"}>GPL-3.0-or-later</a>
         <a href={repository + "/issues"}>Report an issue</a>
+        <a href="/privacy/">Privacy</a>
       </footer>
     </>
   );

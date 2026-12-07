@@ -1,3 +1,3 @@
 import type { NextConfig } from "next";
 
-export default { output: "export" } satisfies NextConfig;
+export default { output: "export", trailingSlash: true } satisfies NextConfig;

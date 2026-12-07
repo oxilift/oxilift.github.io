@@ -182,6 +182,16 @@ h1 {
 
 p { color: var(--body-text); }
 
+.privacy-notice {
+  display: grid;
+  gap: 1.5rem;
+  max-inline-size: 65ch;
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.privacy-notice h2 { margin-block-end: .5rem; }
+.privacy-notice p + p { margin-block-start: .75rem; }
+
 .intro p {
   max-inline-size: 55ch;
   margin-block: 1.25rem 1.5rem;
