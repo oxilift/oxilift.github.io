@@ -128,7 +128,7 @@ kbd {
 .site-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: clamp(.85rem, 3vw, 1.75rem);
+  column-gap: clamp(.85rem, 3vw, 1.75rem);
 }
 
 .site-nav a,
@@ -296,7 +296,10 @@ p { color: var(--body-text); }
   transition-timing-function: ease, var(--press-ease);
 }
 
-.library { margin: 0; }
+.library {
+  position: relative;
+  margin: 0;
+}
 
 .library-stage {
   --stage-pad: clamp(.75rem, 3.5vw, 2.5rem);
@@ -334,6 +337,20 @@ p { color: var(--body-text); }
 }
 
 .library-caption .dark-link { display: none; }
+
+.library-caption a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.library-caption a:focus-visible { outline: none; }
+
+.library-caption a:focus-visible::after {
+  border-radius: 1rem;
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
 
 @media (prefers-color-scheme: dark) {
   .library-caption .light-link { display: none; }
@@ -459,12 +476,6 @@ p { color: var(--body-text); }
 .guide-screenshot a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .9375rem; }
 .update-guide details { border-bottom: 1px solid var(--line); }
 .update-guide details:first-of-type { border-top: 1px solid var(--line); }
-.update-guide details::details-content {
-  interpolate-size: allow-keywords;
-  overflow: clip;
-  contain: layout;
-}
-.update-guide details:not([open])::details-content { block-size: 0; }
 .update-guide summary {
   list-style: none;
   display: flex;
@@ -642,15 +653,8 @@ dialog[open]::backdrop {
     transition-timing-function: var(--icon-ease);
   }
 
-  .update-guide summary::before {
+  .update-guide summary:not(:focus-visible)::before {
     transition: rotate 180ms var(--press-ease);
-  }
-
-  .update-guide details::details-content {
-    transition-property: block-size, content-visibility;
-    transition-duration: 220ms;
-    transition-timing-function: var(--press-ease);
-    transition-behavior: allow-discrete;
   }
 
   dialog {
@@ -682,6 +686,9 @@ dialog[open]::backdrop {
 @media (max-width: 42rem) {
   .install, .import-demo, .features { grid-template-columns: minmax(0, 1fr); }
   .wrap { --gutter: min(1.125rem, 5vw); }
+  .intro { padding-block: 1.875rem 1.5rem; }
+  .intro p { margin-block: 1rem 1.125rem; }
+  .library-caption { column-gap: .75rem; }
   .install { padding-inline: min(1.25rem, 6vw); }
   .source-guide { padding-inline: min(1rem, 4vw); }
   .install h2 { hyphens: auto; }
