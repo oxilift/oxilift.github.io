@@ -40,7 +40,11 @@ export default function Privacy() {
         </section>
 
         <section>
-          <h2>Your rights</h2>
+          <h2>Privacy contact and your rights</h2>
+          <p>
+            For privacy questions or requests about this website, email Lucenx9 at{" "}
+            <a href="mailto:oxilift@proton.me">oxilift@proton.me</a>.
+          </p>
           <p>
             For personal data GitHub collects, follow the instructions in the <a href={githubPrivacy}>GitHub Privacy
             Statement</a> to exercise your rights. Where the GDPR applies, these can include access, correction,
