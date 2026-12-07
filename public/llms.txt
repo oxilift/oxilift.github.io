@@ -1,14 +1,19 @@
 # Oxilift
 
-> Oxilift is a native AppImage manager for Linux. It inspects AppImages before installation, integrates them into the desktop menu, checks for updates and can restore previous versions.
+> Oxilift is an open-source AppImage manager for Linux, written in Rust with GTK 4 and libadwaita. It inspects AppImages without running them, integrates them into the desktop menu, manages updates and can restore kept versions.
 
 ## Installation and releases
 
-- [Illustrated update guide](https://oxilift.github.io/#update-guide): Updating AppImages, choosing sources, rolling back a kept version and updating Oxilift itself.
-- [Set an AppImage update source](https://oxilift.github.io/#update-sources): GitHub and zsync examples, filename patterns and the manual update path.
+- [Install Oxilift on Linux](https://oxilift.github.io/#install): Copy the command for the latest stable x86_64 release.
+- [System requirements](https://oxilift.github.io/#requirements): Supported Linux systems, what the installer does and when to build from source.
 - [Installation and usage guide](https://raw.githubusercontent.com/Lucenx9/oxilift/main/README.md): Binary installation, supported distributions, source builds, automatic updates and removal.
 - [Latest stable release](https://github.com/Lucenx9/oxilift/releases/latest): Release notes, x86_64 archive, checksum and installer.
 - [Published installer source](https://github.com/Lucenx9/oxilift/releases/latest/download/setup.sh): The shell script distributed with the latest stable release.
+
+## AppImage updates
+
+- [Illustrated update guide](https://oxilift.github.io/#update-guide): Updating AppImages, choosing sources, rolling back a kept version and updating Oxilift itself.
+- [Set an AppImage update source](https://oxilift.github.io/#update-sources): GitHub and zsync examples, filename patterns and the manual update path.
 
 ## Project documentation
 

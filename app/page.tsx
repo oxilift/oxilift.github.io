@@ -12,7 +12,7 @@ const importDemoVideo = capture("import-demo.mp4");
 
 const homepage = "https://oxilift.github.io/";
 const title = "Oxilift · AppImage manager for Linux";
-const description = "Install Oxilift, a native Linux AppImage manager. Add AppImages to your desktop menu, check for updates and roll back to earlier versions.";
+const description = "Manage and update AppImages on Linux with Oxilift. Review files before importing, add apps to your desktop menu, and roll back to kept versions.";
 const screenshot = new URL(capture("library.png"), homepage).href;
 
 export const metadata: Metadata = {
@@ -66,8 +66,8 @@ export default function Home() {
         <section className="intro">
           <h1 id="headline" tabIndex={-1}>Your AppImages in one place.</h1>
           <p>
-            Oxilift is a native AppImage manager for Linux. Add apps to your
-            desktop menu, check for updates, and restore earlier versions.
+            Oxilift is an open-source AppImage manager for Linux. Add apps to your
+            desktop menu, manage updates, and restore earlier versions.
           </p>
           <section className="quick-install" aria-labelledby="install">
             <div className="command-heading">
@@ -86,16 +86,16 @@ export default function Home() {
 
         <ul className="features" role="list">
           <li>
-            <h2>Drop in an AppImage</h2>
-            <p>Review its details before installing, then launch it from your desktop app menu.</p>
+            <h2>Review before importing</h2>
+            <p>Inspect an AppImage without running it. Choose where to keep it and whether to add it to your app menu.</p>
           </li>
           <li>
-            <h2>Find updates</h2>
-            <p>See which apps can be updated and where each update comes from.</p>
+            <h2>Choose how apps update</h2>
+            <p>See where updates come from. Get notified, review downloads, or install supported updates automatically.</p>
           </li>
           <li>
-            <h2>Restore a version</h2>
-            <p>Switch back to a version you kept when an update causes problems.</p>
+            <h2>Restore a kept version</h2>
+            <p>If an update causes problems, roll back from the app’s version history.</p>
           </li>
         </ul>
 
@@ -124,12 +124,10 @@ export default function Home() {
           </video>
         </section>
 
-        <UpdateGuide />
-
         <section className="install" aria-labelledby="requirements">
           <div>
             <h2 id="requirements" tabIndex={-1}>System requirements</h2>
-            <p>The binary runs on x86_64 Linux with glibc, GTK 4.14+ and libadwaita 1.5+,
+            <p>Oxilift is written in Rust. Prebuilt releases need x86_64 Linux with glibc, GTK 4.14+ and libadwaita 1.5+,
               including Ubuntu 24.04+ and Debian 13+. For Alpine or NixOS, <a href={repository + "#from-source"}>build from source</a>.</p>
           </div>
           <div>
@@ -140,6 +138,8 @@ export default function Home() {
             <a className="demo-link" href={repository + "#installing"}>Full installation guide</a>
           </div>
         </section>
+
+        <UpdateGuide />
       </main>
 
       <footer className="site-footer wrap">
