@@ -99,9 +99,9 @@ export default function Home() {
           </li>
         </ul>
 
-        <section id="import-demo" className="import-demo">
+        <section className="import-demo" aria-labelledby="import-demo">
           <div>
-            <h2 id="import-demo-title">See an AppImage import</h2>
+            <h2 id="import-demo" tabIndex={-1}>See an AppImage import</h2>
             <p id="import-demo-description">
               Follow Upscayl from Downloads to the app menu. Oxilift shows its
               AppImage details and SHA-256 checksum before you install it.
@@ -109,7 +109,7 @@ export default function Home() {
             <a className="demo-link" href={repository + "#demo"}>View all app screenshots</a>
           </div>
           <video
-            aria-labelledby="import-demo-title"
+            aria-labelledby="import-demo"
             aria-describedby="import-demo-description"
             width={1280}
             height={832}
