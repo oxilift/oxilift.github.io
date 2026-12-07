@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { capture } from "./capture";
 import { CopyLine } from "./copy-line";
 import { LibraryPreview } from "./library-preview";
 import { UpdateGuide } from "./update-guide";
@@ -7,12 +8,12 @@ const repository = "https://github.com/Lucenx9/oxilift";
 const releases = repository + "/releases";
 const installer = releases + "/latest/download/setup.sh";
 const installCommand = `curl -fsSL ${installer} | sh`;
-const importDemoVideo = "/assets/import-demo.mp4?v=ddeb993";
+const importDemoVideo = capture("import-demo.mp4");
 
 const homepage = "https://oxilift.github.io/";
 const title = "Oxilift · AppImage manager for Linux";
 const description = "Install Oxilift, a native Linux AppImage manager. Add AppImages to your desktop menu, check for updates and roll back to earlier versions.";
-const screenshot = new URL("assets/library.png", homepage).href;
+const screenshot = new URL(capture("library.png"), homepage).href;
 
 export const metadata: Metadata = {
   title,
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     url: homepage,
     title,
     description,
-    images: [{ url: screenshot, width: 1100, height: 750, alt: "The Oxilift AppImage library" }],
+    images: [{ url: screenshot, width: 1280, height: 832, alt: "Installed AppImages in the Oxilift library’s grid view" }],
   },
   twitter: { card: "summary_large_image" },
 };
@@ -105,13 +106,14 @@ export default function Home() {
               Follow Upscayl from Downloads to the app menu. Oxilift shows its
               AppImage details and SHA-256 checksum before you install it.
             </p>
+            <a className="demo-link" href={repository + "#demo"}>View all app screenshots</a>
           </div>
           <video
             aria-labelledby="import-demo-title"
             aria-describedby="import-demo-description"
             width={1280}
             height={832}
-            poster="/assets/import-demo.webp?v=ddeb993"
+            poster={capture("import-demo.webp")}
             preload="none"
             controls
             playsInline
