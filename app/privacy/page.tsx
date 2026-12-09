@@ -31,7 +31,7 @@ export default function Privacy() {
           <p>
             Oxilift checks for updates daily by default. It connects directly to GitHub and to the update servers for
             your apps. Those services receive your IP address and the details of each request. When an app has no known
-            update source, Oxilift sends its name to GitHub to look for one. If you configure a GitHub token, Oxilift
+            update source, Oxilift can check a GitHub repository linked inside the AppImage or search GitHub by app name. If you configure a GitHub token, Oxilift
             stores it on your device and uses it to authenticate GitHub API requests.
           </p>
           <p>
