@@ -69,20 +69,19 @@ export function UpdateGuide() {
         <h4 id="github-releases" tabIndex={-1}>The publisher has GitHub releases</h4>
         <div className="github-example">
           <div>
-            <p>Open the project’s latest stable release and expand <strong>Assets</strong>.
-              Find the AppImage for your processor. Build one line with four parts separated by
-              vertical bars: <code>github|owner|repository|filename</code>.</p>
-            <p>For example, the <a href="https://github.com/neovim/neovim/releases/latest">Neovim release</a> is
-              under <code>neovim/neovim</code>. Its x86_64 file is <code>nvim-linux-x86_64.appimage</code>.
-              Paste the line below into <strong>Update source</strong>, then choose <strong>Save</strong>.</p>
+            <p>Paste the publisher’s GitHub repository or release URL into <strong>Update source</strong>
+              and choose <strong>Save</strong>. Oxilift looks for a matching AppImage for your processor
+              in the latest stable release.</p>
+            <p>For Neovim, copy the repository URL below. If Oxilift can’t find a unique match,
+              open the release’s <strong>Assets</strong> list and specify the filename instead.</p>
           </div>
-          <img src={capture("update-source.webp")} width={398} height={209} loading="lazy"
-            alt="The Update source field filled with the Neovim x86_64 source, ready to save." />
+          <img src={capture("update-source.webp")} width={364} height={225} loading="lazy"
+            alt="The Update source dialog with the Neovim repository URL entered and Save available." />
         </div>
-        <CopyLine text="github|neovim|neovim|nvim-linux-x86_64.appimage" label="source" />
-        <p>For another app, use its own owner, repository and filename. Preserve capital letters and
-          architecture. If the filename includes a version, replace just the version with <code>*</code>.
-          For example, <code>MyApp-2.4.1-x86_64.AppImage</code> becomes <code>MyApp-*-x86_64.AppImage</code>.</p>
+        <CopyLine text="https://github.com/neovim/neovim" label="source" />
+        <p>To specify a file, use <code>github|owner|repository|filename</code>. For example,
+          Neovim’s x86_64 file uses <code>github|neovim|neovim|nvim-linux-x86_64.appimage</code>.
+          Keep the spelling and architecture. Replace a version in the filename with <code>*</code>.</p>
 
         <h4 id="zsync-link" tabIndex={-1}>The publisher provides a .zsync update link</h4>
         <p>Copy the publisher’s HTTPS link to the <code>.zsync</code> file that tracks new versions
@@ -92,7 +91,7 @@ export function UpdateGuide() {
 
         <h4>Save and check</h4>
         <p>Choose <strong>Save</strong>, then <strong>Check now</strong>. If Save stays disabled,
-          check the prefix and vertical bars. A download page or a bare AppImage URL won’t work here.
+          check the repository URL or the prefix and vertical bars in your update string.
           If no matching file is found, check the spelling, architecture and filename against the release assets.
           To undo a custom source, open it again, clear the field and save.</p>
 
@@ -118,12 +117,13 @@ export function UpdateGuide() {
               Turn on <strong>Skip on metered connections</strong> to save bandwidth.</p>
             <h3>For Oxilift itself</h3>
             <p>If you installed Oxilift with <code>setup.sh</code>, turn on <strong>Update Oxilift automatically</strong>.
-              While Oxilift is open, it checks for stable releases on the same schedule.
+              While Oxilift is open, it checks for stable releases on the same schedule. To check immediately,
+              choose <strong>Check now</strong> under <strong>Oxilift updates</strong>.
               Choose <strong>Restart to update</strong> next to Settings when a new release is ready.</p>
-            <p>To update manually or repair that installation, run the <a href="#install">install command</a> again.</p>
+            <p>To repair that installation, run the <a href="#install">install command</a> again.</p>
           </div>
           <GuideScreenshot file={capture("update-settings.webp")} label="update settings"
-            alt="Settings → Updates shows the check interval and AppImage installation policy, with a separate Update Oxilift automatically switch." />
+            alt="Settings → Updates shows the check interval and AppImage installation policy, and separate controls to update Oxilift automatically or check now." />
         </div>
       </details>
     </section>
