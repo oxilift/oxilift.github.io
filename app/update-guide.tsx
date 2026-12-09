@@ -41,7 +41,9 @@ export function UpdateGuide() {
           <li>
             <h3>Choose what to update</h3>
             <p>Compare the installed and available versions, download size and source.
-              Choose <strong>Update</strong> beside one app, or use the button above the list to update the group.</p>
+              Choose <strong>Update</strong> beside one app, or use the button above the list to update the group.
+              If Oxilift offers <strong>Compare file</strong>, it can download the release and compare it with
+              your installed AppImage before counting it as an update.</p>
           </li>
           <li>
             <h3>Finish the installation</h3>
@@ -51,8 +53,8 @@ export function UpdateGuide() {
           </li>
         </ol>
         <GuideScreenshot file={capture("appimage-updates.webp")} label="the Updates screen"
-          compact={{ file: capture("appimage-update-rows.webp"), width: 594, height: 185 }}
-          alt="Obsidian and Krita each show the installed and available versions, download size, source and an Update button." />
+          compact={{ file: capture("appimage-update-rows.webp"), width: 594, height: 313 }}
+          alt="Obsidian and Krita have updates available. FreeCAD appears separately under Release to check with a Compare file button." />
       </div>
 
       <section className="source-guide" aria-labelledby="update-sources">
@@ -101,6 +103,11 @@ export function UpdateGuide() {
           When Oxilift recognizes the installed app, review it and choose <strong>Install update</strong>.
           If Oxilift says the app updates itself, use the updater inside that app.</p>
       </section>
+      <details>
+        <summary>How do I reconnect a moved AppImage?</summary>
+        <p>Find the missing app in <strong>Library</strong>, choose <strong>Locate…</strong>, and select
+          the original AppImage in its new folder. Oxilift checks the file and reconnects it to the existing entry.</p>
+      </details>
       <details>
         <summary>How do I roll back an AppImage?</summary>
         <p id="rollback" tabIndex={-1}>Close the AppImage. In <strong>Library</strong>, open its <strong>Details</strong> and select
