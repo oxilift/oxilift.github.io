@@ -21,6 +21,66 @@ function GuideScreenshot({ file, alt, label, compact }: GuideScreenshotProps) {
   );
 }
 
+function SourceGuide() {
+  return (
+    <section className="source-guide" aria-labelledby="update-sources">
+      <h3 id="update-sources" tabIndex={-1}>My AppImage has no update source. What do I paste?</h3>
+      <p>In <strong>Updates</strong>, expand <strong>Not checked automatically</strong>. If
+        Oxilift suggests the publisher’s official repository, choose <strong>Use GitHub</strong>.
+        To enter a source yourself, choose <strong>Set source…</strong>, then pick the option the publisher offers.</p>
+
+      <div className="source-options">
+        <details>
+          <summary>GitHub releases</summary>
+          <div className="source-option" id="github-releases" tabIndex={-1}>
+            <div className="github-example">
+              <div>
+                <p>Paste the publisher’s GitHub repository or release URL into <strong>Update source</strong>{" "}
+                  and choose <strong>Save</strong>. Oxilift looks for a matching AppImage for your processor
+                  in the latest stable release.</p>
+                <p>For Neovim, copy the repository URL below. If Oxilift can’t find a unique match,
+                  open the release’s <strong>Assets</strong> list and specify the filename instead.</p>
+              </div>
+              <img src={capture("update-source.webp")} width={364} height={225} loading="lazy"
+                alt="The Update source dialog with the Neovim repository URL entered and Save available." />
+            </div>
+            <CopyLine text="https://github.com/neovim/neovim" label="source" />
+            <p>To specify a file, use <code>github|owner|repository|filename</code>. For example,
+              Neovim’s x86_64 file uses <code>github|neovim|neovim|nvim-linux-x86_64.appimage</code>.
+              Keep the spelling and architecture. Replace a version in the filename with <code>*</code>.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>.zsync link</summary>
+          <div className="source-option" id="zsync-link" tabIndex={-1}>
+            <p>Copy the publisher’s HTTPS link to the <code>.zsync</code> file that tracks new versions
+              for your architecture. Put <code>zsync|</code> immediately before the URL.
+              Here is the full line for Krita’s stable x86_64 AppImage:</p>
+            <CopyLine text="zsync|https://download.kde.org/stable/krita/updates/Krita-Stable-x86_64.appimage.zsync" label="source" />
+          </div>
+        </details>
+
+        <details>
+          <summary>Download only</summary>
+          <div className="source-option" id="download-only" tabIndex={-1}>
+            <p>If the publisher offers only individual AppImage downloads, leave the source empty.
+              Download the new AppImage from the publisher and open it with <strong>Add AppImage</strong>.
+              When Oxilift recognizes the installed app, review it and choose <strong>Install update</strong>.
+              If Oxilift says the app updates itself, use the updater inside that app.</p>
+          </div>
+        </details>
+      </div>
+
+      <h4>Save and check a custom source</h4>
+      <p>Choose <strong>Save</strong>, then <strong>Check now</strong>. If Save stays disabled,
+        check the repository URL or the prefix and vertical bars in your update string.
+        If no matching file is found, check the spelling, architecture and filename against the release assets.
+        To undo a custom source, open it again, clear the field and save.</p>
+    </section>
+  );
+}
+
 export function UpdateGuide() {
   return (
     <section className="update-guide" aria-labelledby="update-guide">
@@ -57,52 +117,7 @@ export function UpdateGuide() {
           alt="Obsidian and Krita have updates available. FreeCAD appears separately under Release to check with a Compare file button." />
       </div>
 
-      <section className="source-guide" aria-labelledby="update-sources">
-        <h3 id="update-sources" tabIndex={-1}>My AppImage has no update source. What do I paste?</h3>
-        <nav className="guide-links" aria-label="Choose a download source">
-          <a href="#github-releases">GitHub releases</a>
-          <a href="#zsync-link">.zsync link</a>
-          <a href="#download-only">Download only</a>
-        </nav>
-        <p>In <strong>Updates</strong>, expand <strong>Not checked automatically</strong>. If
-          Oxilift suggests the publisher’s official repository, choose <strong>Use GitHub</strong>.
-          To enter a source yourself, choose <strong>Set source…</strong>.</p>
-
-        <h4 id="github-releases" tabIndex={-1}>The publisher has GitHub releases</h4>
-        <div className="github-example">
-          <div>
-            <p>Paste the publisher’s GitHub repository or release URL into <strong>Update source</strong>
-              and choose <strong>Save</strong>. Oxilift looks for a matching AppImage for your processor
-              in the latest stable release.</p>
-            <p>For Neovim, copy the repository URL below. If Oxilift can’t find a unique match,
-              open the release’s <strong>Assets</strong> list and specify the filename instead.</p>
-          </div>
-          <img src={capture("update-source.webp")} width={364} height={225} loading="lazy"
-            alt="The Update source dialog with the Neovim repository URL entered and Save available." />
-        </div>
-        <CopyLine text="https://github.com/neovim/neovim" label="source" />
-        <p>To specify a file, use <code>github|owner|repository|filename</code>. For example,
-          Neovim’s x86_64 file uses <code>github|neovim|neovim|nvim-linux-x86_64.appimage</code>.
-          Keep the spelling and architecture. Replace a version in the filename with <code>*</code>.</p>
-
-        <h4 id="zsync-link" tabIndex={-1}>The publisher provides a .zsync update link</h4>
-        <p>Copy the publisher’s HTTPS link to the <code>.zsync</code> file that tracks new versions
-          for your architecture. Put <code>zsync|</code> immediately before the URL.
-          Here is the full line for Krita’s stable x86_64 AppImage:</p>
-        <CopyLine text="zsync|https://download.kde.org/stable/krita/updates/Krita-Stable-x86_64.appimage.zsync" label="source" />
-
-        <h4>Save and check</h4>
-        <p>Choose <strong>Save</strong>, then <strong>Check now</strong>. If Save stays disabled,
-          check the repository URL or the prefix and vertical bars in your update string.
-          If no matching file is found, check the spelling, architecture and filename against the release assets.
-          To undo a custom source, open it again, clear the field and save.</p>
-
-        <h4 id="download-only" tabIndex={-1}>What if there’s only a download button?</h4>
-        <p>If the publisher offers only individual AppImage downloads, leave the source empty.
-          Download the new AppImage from the publisher and open it with <strong>Add AppImage</strong>.
-          When Oxilift recognizes the installed app, review it and choose <strong>Install update</strong>.
-          If Oxilift says the app updates itself, use the updater inside that app.</p>
-      </section>
+      <SourceGuide />
       <details>
         <summary>How do I reconnect a moved AppImage?</summary>
         <p>Find the missing app in <strong>Library</strong>, choose <strong>Locate…</strong>, and select
