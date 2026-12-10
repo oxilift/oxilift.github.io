@@ -28,7 +28,7 @@ const screenshots = {
   },
 };
 const description = "The Oxilift library lists installed AppImages alongside files ready to import from watched folders.";
-const previewSizes = "(min-width: 62rem) 55rem, 90vw";
+const previewSizes = "(min-width: 80rem) 39rem, (min-width: 62rem) 52vw, (min-width: 53rem) 45rem, 85vw";
 
 function LibraryScreenshot({ fullSize = false }: { fullSize?: boolean }) {
   const { light, dark } = screenshots;
