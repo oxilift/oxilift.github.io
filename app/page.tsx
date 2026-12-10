@@ -80,6 +80,52 @@ function QuickInstall() {
   );
 }
 
+const features = [
+  {
+    title: "Review before importing",
+    description: "Inspect an AppImage without running it. Choose where to keep it and whether to add it to your app menu.",
+    image: "feature-import.webp",
+    alt: "The Upscayl import review shows compatibility, destination and desktop integration choices.",
+    href: "#import-demo",
+    link: "See the import demo",
+  },
+  {
+    title: "Choose how apps update",
+    description: "See where updates come from. Get notified, review downloads, or install supported updates automatically.",
+    image: "feature-updates.webp",
+    alt: "The Updates screen lists available updates for Obsidian and Krita, with FreeCAD under Release to check.",
+    href: "#update-guide",
+    link: "Read the update guide",
+  },
+  {
+    title: "Restore a kept version",
+    description: "If an update causes problems, roll back from the app’s version history.",
+    image: "feature-rollback.webp",
+    alt: "The Versions tab shows the current Upscayl version and a Roll back button beside the kept version.",
+    href: "#rollback",
+    link: "See how to roll back",
+  },
+];
+
+function FeatureCards() {
+  return (
+    <ul className="features" role="list">
+      {features.map(({ title, description, image, alt, href, link }) => (
+        <li key={image}>
+          <article className="feature-card">
+            <img src={capture(image)} width={768} height={288} loading="lazy" decoding="async" alt={alt} />
+            <div className="feature-copy">
+              <h2>{title}</h2>
+              <p>{description}</p>
+              <a className="demo-link" href={href}>{link}</a>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -102,20 +148,7 @@ export default function Home() {
         <Hero />
         <QuickInstall />
 
-        <ul className="features" role="list">
-          <li>
-            <h2>Review before importing</h2>
-            <p>Inspect an AppImage without running it. Choose where to keep it and whether to add it to your app menu.</p>
-          </li>
-          <li>
-            <h2>Choose how apps update</h2>
-            <p>See where updates come from. Get notified, review downloads, or install supported updates automatically.</p>
-          </li>
-          <li>
-            <h2>Restore a kept version</h2>
-            <p>If an update causes problems, roll back from the app’s version history.</p>
-          </li>
-        </ul>
+        <FeatureCards />
 
         <section className="import-demo" aria-labelledby="import-demo">
           <div>

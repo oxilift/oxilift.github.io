@@ -442,11 +442,36 @@ p { color: var(--body-text); }
   list-style: none;
 }
 
-.features li {
-  padding: clamp(1.125rem, 2.5vw, 1.75rem);
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
   border: 1px solid var(--line);
   border-radius: 1rem;
   background: var(--surface);
+}
+
+.feature-card img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-block-end: 1px solid var(--line);
+  border-radius: calc(1rem - 1px) calc(1rem - 1px) 0 0;
+  background: var(--stage);
+}
+
+.feature-copy {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  align-items: flex-start;
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+
+.feature-copy .demo-link {
+  margin-block-start: auto;
+  padding-block-start: .5rem;
+  font-size: .9375rem;
 }
 
 .features h2 {
@@ -565,8 +590,8 @@ p { color: var(--body-text); }
   box-shadow: 0 .35rem 1.25rem var(--media-shadow);
 }
 .guide-screenshot a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .9375rem; }
-.update-guide details { border-bottom: 1px solid var(--line); }
-.update-guide details:first-of-type { border-top: 1px solid var(--line); }
+.update-guide > details { border-bottom: 1px solid var(--line); }
+.update-guide > details:first-of-type { border-top: 1px solid var(--line); }
 .update-guide summary {
   list-style: none;
   display: flex;
@@ -602,6 +627,28 @@ p { color: var(--body-text); }
   border: 1px solid var(--line);
   border-radius: 1rem;
 }
+.source-options {
+  display: grid;
+  gap: .5rem;
+  margin-block: 1.25rem;
+}
+.source-options details {
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: var(--surface);
+}
+.source-options summary {
+  margin-inline: 0;
+  padding-inline: 1rem;
+  border-radius: calc(.75rem - 1px);
+}
+.source-options details[open] > summary {
+  color: var(--accent);
+}
+.source-option {
+  padding: 1rem;
+  border-block-start: 1px solid var(--line);
+}
 .github-example {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -618,10 +665,11 @@ p { color: var(--body-text); }
   box-shadow: 0 .35rem 1.25rem var(--media-shadow);
 }
 .source-guide h3 { font-size: clamp(1.375rem, 2.5vw, 2rem); line-height: 1.2; scroll-margin-block: 1rem; }
-.source-guide h4 { margin: 1.5rem 0 .35rem; font-size: 1.125rem; }
+.source-guide h4 { margin: 0 0 .35rem; font-size: 1.125rem; }
 .source-guide p { max-inline-size: 72ch; }
 .source-guide p + p { margin-block-start: .65rem; }
-.source-guide .command-line { max-inline-size: 62rem; margin-block: 1rem; }
+.source-option .command-line { margin-block-start: 1rem; }
+.source-option > p:not(:first-child) { margin-block-start: 1rem; }
 
 @container guide (min-width: 52rem) {
   .github-example { grid-template-columns: minmax(0, 1fr) minmax(18rem, 26rem); }
