@@ -44,6 +44,42 @@ const application = {
   isAccessibleForFree: true,
 };
 
+function Hero() {
+  return (
+    <section className="hero" aria-labelledby="headline">
+      <div className="intro">
+        <h1 id="headline" tabIndex={-1}>Your AppImages in one place.</h1>
+        <p>
+          Oxilift is an open-source AppImage manager for Linux. Add apps to your
+          desktop menu, manage updates, and restore earlier versions.
+        </p>
+        <div className="intro-actions">
+          <a className="button" href="#install">Install Oxilift</a>
+          <a className="button button-outline" href="#import-demo">Watch demo</a>
+        </div>
+      </div>
+      <LibraryPreview />
+    </section>
+  );
+}
+
+function QuickInstall() {
+  return (
+    <section className="quick-install" aria-labelledby="install">
+      <div className="command-heading">
+        <h2 id="install" tabIndex={-1}>Install on x86_64 Linux</h2>
+        <div className="command-links">
+          <a href="#requirements">Requirements</a>
+          <a href={releases + "/latest"}>Latest release</a>
+        </div>
+      </div>
+      <div className="install-command">
+        <CopyLine text={installCommand} label="command" />
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -63,26 +99,8 @@ export default function Home() {
       </header>
 
       <main className="wrap">
-        <section className="intro">
-          <h1 id="headline" tabIndex={-1}>Your AppImages in one place.</h1>
-          <p>
-            Oxilift is an open-source AppImage manager for Linux. Add apps to your
-            desktop menu, manage updates, and restore earlier versions.
-          </p>
-          <section className="quick-install" aria-labelledby="install">
-            <div className="command-heading">
-              <h2 id="install" tabIndex={-1}>Install on x86_64 Linux</h2>
-              <a href={releases + "/latest"}>Latest release</a>
-            </div>
-            <CopyLine text={installCommand} label="command" />
-          </section>
-          <div className="intro-actions">
-            <a className="demo-link" href="#requirements">Requirements</a>
-            <a className="demo-link" href="#import-demo">Watch demo</a>
-          </div>
-        </section>
-
-        <LibraryPreview />
+        <Hero />
+        <QuickInstall />
 
         <ul className="features" role="list">
           <li>
