@@ -131,73 +131,83 @@ export default function Home() {
     <>
       <link rel="describedby" href="/llms.txt" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(application).replace(/</g, "\\u003c") }} />
-      <a className="skip-link" href="#headline">Skip to content</a>
-      <header className="site-header wrap">
-        <a className="brand" href="/">
-          <img src="/assets/oxilift.png" width={36} height={36} alt="" />
-          Oxilift
-        </a>
-        <nav className="site-nav" aria-label="Main navigation">
-          <a href="#install">Install</a>
-          <a href="#update-guide">Update guide</a>
-          <a href={repository}>GitHub</a>
-        </nav>
-      </header>
+      <div className="band">
+        <a className="skip-link" href="#headline">Skip to content</a>
+        <header className="site-header wrap">
+          <a className="brand" href="/">
+            <img src="/assets/oxilift.png" width={36} height={36} alt="" />
+            Oxilift
+          </a>
+          <nav className="site-nav" aria-label="Main navigation">
+            <a href="#install">Install</a>
+            <a href="#update-guide">Update guide</a>
+            <a href={repository}>GitHub</a>
+          </nav>
+        </header>
+      </div>
 
-      <main className="wrap">
-        <Hero />
-        <QuickInstall />
-
-        <FeatureCards />
-
-        <section className="import-demo" aria-labelledby="import-demo">
-          <div>
-            <h2 id="import-demo" tabIndex={-1}>See an AppImage import</h2>
-            <p id="import-demo-description">
-              Follow Upscayl from Downloads to the app menu. Oxilift shows its
-              AppImage details and SHA-256 checksum before you install it.
-            </p>
-            <a className="demo-link" href={repository + "#demo"}>View all app screenshots</a>
+      <main>
+        <div className="band">
+          <div className="wrap">
+            <Hero />
+            <QuickInstall />
           </div>
-          <video
-            aria-labelledby="import-demo"
-            aria-describedby="import-demo-description"
-            width={1280}
-            height={832}
-            poster={capture("import-demo.webp")}
-            preload="none"
-            controls
-            playsInline
-            {...{ loading: "lazy" }}
-          >
-            <source src={importDemoVideo} type="video/mp4" />
-            <a href={importDemoVideo}>Open the import demo video</a>
-          </video>
-        </section>
+        </div>
 
-        <section className="install" aria-labelledby="requirements">
-          <div>
-            <h2 id="requirements" tabIndex={-1}>System requirements</h2>
-            <p>Oxilift is written in Rust. Prebuilt releases need x86_64 Linux with glibc, GTK 4.14+ and libadwaita 1.5+,
-              including Ubuntu 24.04+ and Debian 13+. For Alpine or NixOS, <a href={repository + "#from-source"}>build from source</a>.</p>
-          </div>
-          <div>
-            <h3>What the installer does</h3>
-            <p>The installer verifies the archive’s SHA-256 checksum, installs Oxilift in <code>~/.local</code> and adds
-              it to your app menu. If GTK or libadwaita is missing, it offers to install the packages with sudo. You can <a href={installer}>download setup.sh</a> to inspect it first.</p>
-            <p>Manage automatic updates in <strong>Settings → Updates</strong>. Choose <strong>Restart to update</strong> when the next version is ready.</p>
-            <a className="demo-link" href={repository + "#installing"}>Full installation guide</a>
-          </div>
-        </section>
+        <div className="wrap">
+          <FeatureCards />
 
-        <UpdateGuide />
+          <section className="import-demo" aria-labelledby="import-demo">
+            <div>
+              <h2 id="import-demo" tabIndex={-1}>See an AppImage import</h2>
+              <p id="import-demo-description">
+                Follow Upscayl from Downloads to the app menu. Oxilift shows its
+                AppImage details and SHA-256 checksum before you install it.
+              </p>
+              <a className="demo-link" href={repository + "#demo"}>View all app screenshots</a>
+            </div>
+            <video
+              aria-labelledby="import-demo"
+              aria-describedby="import-demo-description"
+              width={1280}
+              height={832}
+              poster={capture("import-demo.webp")}
+              preload="none"
+              controls
+              playsInline
+              {...{ loading: "lazy" }}
+            >
+              <source src={importDemoVideo} type="video/mp4" />
+              <a href={importDemoVideo}>Open the import demo video</a>
+            </video>
+          </section>
+
+          <section className="install" aria-labelledby="requirements">
+            <div>
+              <h2 id="requirements" tabIndex={-1}>System requirements</h2>
+              <p>Oxilift is written in Rust. Prebuilt releases need x86_64 Linux with glibc, GTK 4.14+ and libadwaita 1.5+,
+                including Ubuntu 24.04+ and Debian 13+. For Alpine or NixOS, <a href={repository + "#from-source"}>build from source</a>.</p>
+            </div>
+            <div>
+              <h3>What the installer does</h3>
+              <p>The installer verifies the archive’s SHA-256 checksum, installs Oxilift in <code>~/.local</code> and adds
+                it to your app menu. If GTK or libadwaita is missing, it offers to install the packages with sudo. You can <a href={installer}>download setup.sh</a> to inspect it first.</p>
+              <p>Manage automatic updates in <strong>Settings → Updates</strong>. Choose <strong>Restart to update</strong> when the next version is ready.</p>
+              <a className="demo-link" href={repository + "#installing"}>Full installation guide</a>
+            </div>
+          </section>
+
+          <UpdateGuide />
+        </div>
       </main>
 
-      <footer className="site-footer wrap">
-        <a href={repository + "/blob/main/LICENSE"}>GPL-3.0-or-later</a>
-        <a href={repository + "/issues"}>Report an issue</a>
-        <a href="/privacy/">Privacy</a>
-      </footer>
+      <div className="band">
+        <footer className="site-footer wrap">
+          <a href={repository + "/blob/main/LICENSE"}>GPL-3.0-or-later</a>
+          <a href={repository + "/issues"}>Report an issue</a>
+          <a href="/privacy/">Privacy</a>
+        </footer>
+      </div>
     </>
   );
 }
