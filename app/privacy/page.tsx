@@ -14,12 +14,14 @@ export default function Privacy() {
   return (
     <>
       <a className="skip-link" href="#privacy-title">Skip to content</a>
-      <header className="site-header wrap">
-        <a className="brand" href="/">
-          <img src="/assets/oxilift.png" width={36} height={36} alt="" />
-          Oxilift
-        </a>
-      </header>
+      <div className="band">
+        <header className="site-header wrap">
+          <a className="brand" href="/">
+            <img src="/assets/oxilift.png" width={36} height={36} alt="" />
+            Oxilift
+          </a>
+        </header>
+      </div>
 
       <main className="privacy-notice wrap">
         <h1 id="privacy-title" tabIndex={-1}>Privacy</h1>

@@ -1,34 +1,37 @@
 :root {
   color-scheme: light dark;
   --canvas: #fbfaf9;
-  --text: #241e19;
-  --body-text: #554b43;
-  --muted: #68594d;
-  --accent: #914217;
-  --action: #99461c;
-  --action-hover: #803814;
-  --action-text: #fffaf5;
+  --text: #1b1a19;
+  --body-text: #4a4642;
+  --muted: #5d5954;
+  --accent: #8f4419;
+  --action: #b35a24;
+  --action-hover: #9a4a1e;
+  --action-text: #fff;
+  --success: #207665;
+  --success-text: #fff;
   --surface: #fff;
-  --tint: #f5ebe1;
-  --stage: #eddbc9;
-  --stage-glow: #f7eee3;
-  --stage-dot: rgb(113 66 40 / 21%);
-  --line: #ded3c8;
+  --tint: #f1eee9;
+  --stage: #f6e6da;
+  --line: #e4e0da;
+  --band: #111214;
   --code-bg: oklch(0 0 0 / 0.055);
   --media-outline: oklch(0 0 0 / 0.1);
-  --media-shadow: rgb(62 38 25 / 12%);
-  --hover-tint: rgb(36 30 25 / 4.5%);
-  --shadow: rgb(62 38 25 / 23%);
-  --backdrop: rgb(28 19 14 / 72%);
+  --media-shadow: rgb(27 26 25 / 12%);
+  --hover-tint: rgb(27 26 25 / 4.5%);
+  --shadow: rgb(27 26 25 / 22%);
+  --backdrop: rgb(13 14 16 / 76%);
   --gutter: clamp(1.125rem, 4vw, 3rem);
-  --section-gap: clamp(2.75rem, 6vw, 5rem);
+  --section-gap: clamp(3rem, 7vw, 6rem);
   --press-ease: cubic-bezier(.23, 1, .32, 1);
   --icon-ease: cubic-bezier(.2, 0, 0, 1);
+  --sans: var(--font-archivo), "Cantarell", system-ui, sans-serif;
+  --mono: ui-monospace, "JetBrains Mono", "DejaVu Sans Mono", monospace;
   color: var(--text);
   background: var(--canvas);
   accent-color: var(--action);
-  font-family: "Cantarell", system-ui, sans-serif;
-  line-height: 1.55;
+  font-family: var(--sans);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -36,26 +39,43 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --canvas: #111214;
-    --text: #f4ede7;
-    --body-text: #d3c7bd;
-    --muted: #baada2;
-    --accent: #ffb885;
-    --action: #f4a876;
-    --action-hover: #ffc395;
-    --action-text: #2a1a10;
-    --surface: #19191b;
-    --tint: #29211d;
-    --stage: #392b24;
-    --stage-glow: #4b372a;
-    --stage-dot: rgb(255 184 133 / 24%);
-    --line: #3f3630;
+    --text: #ececee;
+    --body-text: #c3c5ca;
+    --muted: #a1a4ab;
+    --accent: #e8955c;
+    --success: #4fb5a0;
+    --success-text: #0d0e10;
+    --surface: #16171a;
+    --tint: #1d1f23;
+    --stage: #2a1a10;
+    --line: #2b2d32;
+    --band: #0b0c0e;
     --code-bg: oklch(1 0 0 / 0.09);
     --media-outline: oklch(1 0 0 / 0.1);
     --media-shadow: rgb(0 0 0 / 45%);
-    --hover-tint: rgb(244 237 231 / 6%);
+    --hover-tint: rgb(236 236 238 / 6%);
     --shadow: rgb(0 0 0 / 55%);
     --backdrop: rgb(0 0 0 / 78%);
   }
+}
+
+/* The graphite plate of the app icon: header, hero and footer. */
+.band {
+  color-scheme: dark;
+  --text: #f3efe9;
+  --body-text: #c9c4bd;
+  --muted: #a8a29b;
+  --accent: #f0a46c;
+  --surface: #1a1b1e;
+  --tint: #222428;
+  --line: #2c2e33;
+  --code-bg: oklch(1 0 0 / 0.09);
+  --media-outline: oklch(1 0 0 / 0.12);
+  --hover-tint: rgb(243 239 233 / 7%);
+  --shadow: rgb(0 0 0 / 60%);
+  --canvas: var(--band);
+  color: var(--text);
+  background: var(--band);
 }
 
 * { box-sizing: border-box; }
@@ -129,8 +149,7 @@ kbd {
   padding-block: .9rem;
 }
 
-.site-header { border-bottom: 1px solid var(--line); }
-.site-footer { border-top: 1px solid var(--line); }
+.site-footer { padding-block: 1.5rem; }
 
 .site-nav {
   display: flex;
@@ -161,17 +180,20 @@ kbd {
   gap: .55rem;
   color: var(--text);
   font-size: 1.25rem;
+  font-stretch: 118%;
   font-weight: 750;
-  letter-spacing: -.025em;
+  letter-spacing: -.02em;
   text-decoration: none;
 }
+
+.brand img { border-radius: 22%; }
 
 .hero {
   display: grid;
   align-items: center;
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(1.5rem, 4vw, 3.5rem);
-  padding-block: clamp(2rem, 5vw, 4.5rem) 1.5rem;
+  padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem);
 }
 
 .hero .library {
@@ -180,7 +202,7 @@ kbd {
 }
 
 @media (min-width: 62rem) {
-  .hero { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); }
+  .hero { grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); }
 }
 
 h1, h2, p { margin: 0; }
@@ -188,10 +210,12 @@ h1, h2, h3 { text-wrap: balance; }
 p, figcaption { text-wrap: pretty; }
 [id] { scroll-margin-block-start: 1.5rem; }
 
+h1, h2, h3, h4, summary { font-stretch: 108%; }
+
 h1 {
   max-inline-size: 18ch;
   font-size: clamp(2.5rem, 1.7rem + 4.25vw, 5.25rem);
-  font-weight: 750;
+  font-weight: 800;
   line-height: 1.02;
   letter-spacing: -.038em;
   overflow-wrap: anywhere;
@@ -209,6 +233,8 @@ p { color: var(--body-text); }
 .privacy-notice h2 { margin-block-end: .5rem; }
 .privacy-notice p + p { margin-block-start: .75rem; }
 
+.intro { container-type: inline-size; }
+
 .intro p {
   max-inline-size: 46ch;
   margin-block: 1.25rem 1.75rem;
@@ -216,20 +242,21 @@ p { color: var(--body-text); }
 }
 
 .intro h1 {
-  max-inline-size: 15ch;
-  font-size: clamp(2.625rem, 1.15rem + 4vw, 4.5rem);
-  letter-spacing: -.055em;
-  text-wrap: initial;
+  max-inline-size: none;
+  /* Keep "AppImages" whole on one line, even with large text. */
+  font-size: min(clamp(2.5rem, 1.2rem + 3.9vw, 4.375rem), 14.5cqi);
+  font-stretch: 116%;
+  line-height: .98;
+  letter-spacing: -.035em;
+  text-wrap: balance;
 }
 
 .quick-install {
   display: grid;
   align-items: center;
   gap: .75rem 1.5rem;
-  padding: clamp(1rem, 2.5vw, 1.5rem);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 1rem;
+  padding-block: clamp(1.25rem, 3vw, 2rem) clamp(2rem, 5vw, 3.5rem);
+  border-top: 1px solid var(--line);
 }
 
 @media (min-width: 62rem) {
@@ -267,13 +294,18 @@ p { color: var(--body-text); }
 }
 
 .install-command .command-line {
-  color-scheme: dark;
-  color: #fff4ea;
-  background: #26201e;
-  border-color: #51403a;
+  background: rgb(255 255 255 / 4%);
+  border-color: var(--line);
+}
+
+.install-command code::before {
+  content: "$ ";
+  color: var(--accent);
+  user-select: none;
 }
 
 .command-line code {
+  font-family: var(--mono);
   font-size: .875rem;
   line-height: 1.45;
   user-select: all;
@@ -286,16 +318,7 @@ p { color: var(--body-text); }
   padding-inline: .95rem 1.1rem;
 }
 
-.install-command .button {
-  min-inline-size: min(10rem, 100%);
-  border-color: #a48f81;
-  color: #fff4ea;
-  background-color: #3c302b;
-}
-
-.install-command .button:focus-visible {
-  outline-color: #ffc395;
-}
+.install-command .button { min-inline-size: min(10rem, 100%); }
 
 .copy-icon {
   position: relative;
@@ -321,6 +344,13 @@ p { color: var(--body-text); }
   transform: scale(.25);
   filter: blur(4px);
 }
+
+.button[data-copied] {
+  color: var(--success-text);
+  background-color: var(--success);
+}
+
+.band .button[data-copied] { color: #0d0e10; background-color: #4fb5a0; }
 
 .button[data-copied] .copy-icon .icon-check {
   opacity: 1;
@@ -366,8 +396,8 @@ p { color: var(--body-text); }
 
 .button-outline {
   color: var(--text);
-  background-color: var(--surface);
-  border-color: var(--line);
+  background-color: transparent;
+  border-color: color-mix(in oklab, var(--text) 28%, transparent);
 }
 
 .library {
@@ -382,11 +412,11 @@ p { color: var(--body-text); }
   padding: var(--stage-pad);
   border: 1px solid var(--line);
   border-radius: clamp(1rem, 2vw, 1.5rem);
-  background-color: var(--stage);
+  background-color: #16171a;
   background-image:
-    radial-gradient(circle, var(--stage-dot) 1px, transparent 1px),
-    radial-gradient(ellipse at 42% 25%, var(--stage-glow), transparent 78%);
-  background-size: 1rem 1rem, 100% 100%;
+    radial-gradient(90% 70% at 60% 112%, rgb(240 164 108 / 70%), rgb(200 105 47 / 45%) 40%, rgb(154 74 30 / 12%) 68%, transparent 82%),
+    radial-gradient(40% 50% at 0% 100%, rgb(79 181 160 / 34%), transparent 72%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 6%);
 }
 
 .library-stage picture { min-inline-size: 0; }
@@ -398,7 +428,7 @@ p { color: var(--body-text); }
   border-radius: var(--stage-inner-radius);
   outline: 1px solid var(--media-outline);
   outline-offset: -1px;
-  box-shadow: 0 .75rem 2rem var(--shadow);
+  box-shadow: 0 1.25rem 2.5rem rgb(0 0 0 / 45%), 0 0 0 1px rgb(255 255 255 / 6%);
 }
 
 .library-caption {
@@ -436,8 +466,8 @@ p { color: var(--body-text); }
 .features {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(.75rem, 1.5vw, 1.25rem);
-  margin: clamp(1rem, 2vw, 1.5rem) 0 var(--section-gap);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin: var(--section-gap) 0;
   padding: 0;
   list-style: none;
 }
@@ -445,18 +475,18 @@ p { color: var(--body-text); }
 .feature-card {
   display: flex;
   flex-direction: column;
+  gap: 1.25rem;
   block-size: 100%;
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  background: var(--surface);
 }
 
 .feature-card img {
   display: block;
   inline-size: 100%;
   block-size: auto;
-  border-block-end: 1px solid var(--line);
-  border-radius: calc(1rem - 1px) calc(1rem - 1px) 0 0;
+  border-radius: .75rem;
+  outline: 1px solid var(--media-outline);
+  outline-offset: -1px;
+  box-shadow: 0 .35rem 1.25rem var(--media-shadow);
   background: var(--stage);
 }
 
@@ -465,7 +495,7 @@ p { color: var(--body-text); }
   flex-direction: column;
   flex: 1;
   align-items: flex-start;
-  padding: clamp(1rem, 2vw, 1.5rem);
+  padding-inline: .125rem;
 }
 
 .feature-copy .demo-link {
@@ -489,10 +519,6 @@ p { color: var(--body-text); }
   align-items: center;
   gap: clamp(1.25rem, 4vw, 3.25rem);
   margin-block-end: var(--section-gap);
-  padding: clamp(1rem, 3vw, 2.25rem);
-  border: 1px solid var(--line);
-  border-radius: 1.25rem;
-  background: var(--surface);
   scroll-margin-block: 1rem;
 }
 
@@ -523,9 +549,11 @@ p { color: var(--body-text); }
 }
 
 :is(.install, .import-demo, .update-guide) h2 {
-  margin-block-end: .35rem;
+  margin-block-end: .5rem;
   font-size: clamp(1.75rem, 1.25rem + 1.5vw, 2.75rem);
-  letter-spacing: -.035em;
+  font-stretch: 118%;
+  font-weight: 800;
+  letter-spacing: -.03em;
   line-height: 1.12;
 }
 
@@ -761,8 +789,7 @@ dialog[open]::backdrop {
 @media (hover: hover) and (pointer: fine) {
   .button:hover { background: var(--action-hover); }
   .button-quiet:hover { background: var(--tint); }
-  .button-outline:hover, .guide-links a:hover { background: var(--tint); }
-  .install-command .button:hover { background: #574139; }
+  .button-outline:hover, .guide-links a:hover { background: var(--hover-tint); }
 
   .site-nav a:hover,
   .site-footer a:hover {
