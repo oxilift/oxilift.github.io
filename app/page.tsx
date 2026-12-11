@@ -8,6 +8,7 @@ const repository = "https://github.com/Lucenx9/oxilift";
 const releases = repository + "/releases";
 const installer = releases + "/latest/download/setup.sh";
 const installCommand = `curl -fsSL ${installer} | sh`;
+const nixCommand = "nix profile install github:Lucenx9/oxilift/stable#oxilift";
 const importDemoVideo = capture("import-demo.mp4");
 
 const homepage = "https://oxilift.github.io/";
@@ -70,6 +71,7 @@ function QuickInstall() {
         <h2 id="install" tabIndex={-1}>Install on x86_64 Linux</h2>
         <div className="command-links">
           <a href="#requirements">Requirements</a>
+          <a href="#packages">APT, DNF and Nix</a>
           <a href={releases + "/latest"}>Latest release</a>
         </div>
       </div>
@@ -186,7 +188,15 @@ export default function Home() {
             <div>
               <h2 id="requirements" tabIndex={-1}>System requirements</h2>
               <p>Oxilift is written in Rust. Prebuilt releases need x86_64 Linux with glibc, GTK 4.14+ and libadwaita 1.5+,
-                including Ubuntu 24.04+ and Debian 13+. For Alpine or NixOS, <a href={repository + "#from-source"}>build from source</a>.</p>
+                including Ubuntu 24.04+, Debian 13+ and Fedora 40+. For Alpine, <a href={repository + "#from-source"}>build from source</a>.</p>
+              <h3 id="packages" tabIndex={-1}>Packages and Nix</h3>
+              <p>Signed APT and DNF repositories install Oxilift in <code>/usr</code> on Ubuntu 24.04, Debian 13,
+                Fedora 44 and Fedora 45. Your package manager then updates it with the rest of the system.
+                Follow the <a href={repository + "#debian-ubuntu-and-fedora-packages"}>repository setup</a>.</p>
+              <p>On x86_64 Linux with flakes enabled, including NixOS, install the stable flake:</p>
+              <CopyLine text={nixCommand} label="command" />
+              <p>Use one installation method at a time. To change methods, <a href={repository + "#switching-installation-methods"}>remove
+                the current one first</a>. Your library and settings are kept.</p>
             </div>
             <div>
               <h3>What the installer does</h3>

@@ -62,9 +62,33 @@ function SourceGuide() {
         </details>
 
         <details>
+          <summary>Codeberg or GitLab</summary>
+          <div className="source-option" id="codeberg-gitlab" tabIndex={-1}>
+            <p>Start with <code>codeberg|</code> or <code>gitlab|</code>, then add the project and the AppImage filename,
+              separated by vertical bars. Replace the version in the filename with <code>*</code>.
+              GitLab projects can include subgroups:</p>
+            <CopyLine text="codeberg|owner|repo|App-*.AppImage" label="source" />
+            <CopyLine text="gitlab|group/subgroup/project|App-*.AppImage" label="source" />
+            <p>Replace each placeholder with the names from the publisher’s releases page.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Direct HTTPS download</summary>
+          <div className="source-option" id="https-download" tabIndex={-1}>
+            <p>If the publisher’s download link stays the same for every version, paste it.
+              A link that ends in <code>.AppImage</code> works as is. For other links, put <code>https|</code> before the URL.
+              If the publisher also offers a SHA-256 file, add its URL after another vertical bar:</p>
+            <CopyLine text="https|https://example.org/download|https://example.org/app.sha256" label="source" />
+            <p>Without a checksum URL, new downloads appear under <strong>Release to check</strong>.
+              Choose <strong>Compare file</strong> to see whether they differ from your installed AppImage.</p>
+          </div>
+        </details>
+
+        <details>
           <summary>Download only</summary>
           <div className="source-option" id="download-only" tabIndex={-1}>
-            <p>If the publisher offers only individual AppImage downloads, leave the source empty.
+            <p>If the download link changes with every version, leave the source empty.
               Download the new AppImage from the publisher and open it with <strong>Add AppImage</strong>.
               When Oxilift recognizes the installed app, review it and choose <strong>Install update</strong>.
               If Oxilift says the app updates itself, use the updater inside that app.</p>
@@ -137,12 +161,15 @@ export function UpdateGuide() {
             <p>In <strong>Settings → Updates</strong>, choose how often to check. Under <strong>When updates are found</strong>,
               choose whether to get a notification, review downloaded updates before installing them, or install automatically.
               Turn on <strong>Skip on metered connections</strong> to save bandwidth.</p>
+            <p>To keep checking after you quit, turn on <strong>Check while Oxilift is closed</strong>. It needs a
+              systemd user session. New releases appear in <strong>Updates</strong> the next time you open Oxilift.</p>
             <h3>For Oxilift itself</h3>
             <p>If you installed Oxilift with <code>setup.sh</code>, turn on <strong>Update Oxilift automatically</strong>.
               While Oxilift is open, it checks for stable releases on the same schedule. To check immediately,
               choose <strong>Check now</strong> under <strong>Oxilift updates</strong>.
               Choose <strong>Restart to update</strong> next to Settings when a new release is ready.</p>
-            <p>To repair that installation, run the <a href="#install">install command</a> again.</p>
+            <p>To repair that installation, run the <a href="#install">install command</a> again.
+              If you installed the APT or DNF package or the Nix flake, update Oxilift with that tool instead.</p>
           </div>
           <GuideScreenshot file={capture("update-settings.webp")} label="update settings"
             alt="Settings → Updates shows the check interval and AppImage installation policy, and separate controls to update Oxilift automatically or check now." />
