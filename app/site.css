@@ -49,7 +49,7 @@
     --tint: #1d1f23;
     --stage: #2a1a10;
     --line: #2b2d32;
-    --band: #0b0c0e;
+    --band: #0d0e10;
     --code-bg: oklch(1 0 0 / 0.09);
     --media-outline: oklch(1 0 0 / 0.1);
     --media-shadow: rgb(0 0 0 / 45%);
@@ -62,13 +62,15 @@
 /* The graphite plate of the app icon: header, hero and footer. */
 .band {
   color-scheme: dark;
-  --text: #f3efe9;
-  --body-text: #c9c4bd;
-  --muted: #a8a29b;
+  --text: #ececee;
+  --body-text: #c3c5ca;
+  --muted: #a1a4ab;
   --accent: #f0a46c;
-  --surface: #1a1b1e;
-  --tint: #222428;
-  --line: #2c2e33;
+  --success: #4fb5a0;
+  --success-text: #0d0e10;
+  --surface: #16171a;
+  --tint: #1d1f23;
+  --line: #33363c;
   --code-bg: oklch(1 0 0 / 0.09);
   --media-outline: oklch(1 0 0 / 0.12);
   --hover-tint: rgb(243 239 233 / 7%);
@@ -76,6 +78,11 @@
   --canvas: var(--band);
   color: var(--text);
   background: var(--band);
+}
+
+@media (prefers-color-scheme: dark) {
+  main > .band { border-block-end: 1px solid var(--line); }
+  main + .band { border-block-start: 1px solid var(--line); }
 }
 
 * { box-sizing: border-box; }
@@ -299,7 +306,7 @@ p { color: var(--body-text); }
 }
 
 .install-command code::before {
-  content: "$ ";
+  content: "$ " / "";
   color: var(--accent);
   user-select: none;
 }
@@ -350,8 +357,6 @@ p { color: var(--body-text); }
   background-color: var(--success);
 }
 
-.band .button[data-copied] { color: #0d0e10; background-color: #4fb5a0; }
-
 .button[data-copied] .copy-icon .icon-check {
   opacity: 1;
   transform: scale(1);
@@ -397,7 +402,7 @@ p { color: var(--body-text); }
 .button-outline {
   color: var(--text);
   background-color: transparent;
-  border-color: color-mix(in oklab, var(--text) 28%, transparent);
+  border-color: color-mix(in oklab, var(--text) 45%, transparent);
 }
 
 .library {
@@ -412,10 +417,9 @@ p { color: var(--body-text); }
   padding: var(--stage-pad);
   border: 1px solid var(--line);
   border-radius: clamp(1rem, 2vw, 1.5rem);
-  background-color: #16171a;
+  background-color: var(--surface);
   background-image:
-    radial-gradient(90% 70% at 60% 112%, rgb(240 164 108 / 70%), rgb(200 105 47 / 45%) 40%, rgb(154 74 30 / 12%) 68%, transparent 82%),
-    radial-gradient(40% 50% at 0% 100%, rgb(79 181 160 / 34%), transparent 72%);
+    radial-gradient(90% 70% at 60% 112%, rgb(240 164 108 / 70%), rgb(200 105 47 / 45%) 40%, rgb(154 74 30 / 12%) 68%, transparent 82%);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 6%);
 }
 
@@ -787,7 +791,7 @@ dialog[open]::backdrop {
 .preview-scroll img { display: block; }
 
 @media (hover: hover) and (pointer: fine) {
-  .button:hover { background: var(--action-hover); }
+  .button:hover:where(:not([data-copied])) { background: var(--action-hover); }
   .button-quiet:hover { background: var(--tint); }
   .button-outline:hover, .guide-links a:hover { background: var(--hover-tint); }
 
