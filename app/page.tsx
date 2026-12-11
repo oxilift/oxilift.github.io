@@ -193,6 +193,8 @@ export default function Home() {
               <p>Signed APT and DNF repositories install Oxilift in <code>/usr</code> on Ubuntu 24.04, Debian 13,
                 Fedora 44 and Fedora 45. Your package manager then updates it with the rest of the system.
                 Follow the <a href={repository + "#debian-ubuntu-and-fedora-packages"}>repository setup</a>.</p>
+              <p>You can also download the <code>.deb</code> or <code>.rpm</code> from the <a href={releases + "/latest"}>latest release</a>.
+                Installed this way, Oxilift updates only when you install a newer file.</p>
               <p>On x86_64 Linux with flakes enabled, including NixOS, install the stable flake:</p>
               <CopyLine text={nixCommand} label="command" />
               <p>Use one installation method at a time. To change methods, <a href={repository + "#switching-installation-methods"}>remove
