@@ -81,7 +81,8 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  main > .band { border-block-end: 1px solid var(--line); }
+  main > .band,
+  .band:has(+ .privacy-notice) { border-block-end: 1px solid var(--line); }
   main + .band { border-block-start: 1px solid var(--line); }
 }
 

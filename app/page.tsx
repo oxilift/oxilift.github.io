@@ -131,8 +131,8 @@ export default function Home() {
     <>
       <link rel="describedby" href="/llms.txt" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(application).replace(/</g, "\\u003c") }} />
-      <a className="skip-link" href="#headline">Skip to content</a>
       <div className="band">
+        <a className="skip-link" href="#headline">Skip to content</a>
         <header className="site-header wrap">
           <a className="brand" href="/">
             <img src="/assets/oxilift.png" width={36} height={36} alt="" />
