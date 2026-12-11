@@ -5,15 +5,15 @@
 ## Installation and releases
 
 - [Install Oxilift on Linux](https://oxilift.github.io/#install): Copy the command for the latest stable x86_64 release.
-- [System requirements](https://oxilift.github.io/#requirements): Supported Linux systems, what the installer does and when to build from source.
-- [Installation and usage guide](https://raw.githubusercontent.com/Lucenx9/oxilift/main/README.md): Binary installation, supported distributions, source builds, automatic updates and removal.
+- [System requirements](https://oxilift.github.io/#requirements): Supported Linux systems, APT, DNF and Nix packages, what the installer does and when to build from source.
+- [Installation and usage guide](https://raw.githubusercontent.com/Lucenx9/oxilift/main/README.md): Binary installation, APT and DNF repositories, the Nix flake, source builds, command line, automatic updates and removal.
 - [Latest stable release](https://github.com/Lucenx9/oxilift/releases/latest): Release notes, x86_64 archive, checksum and installer.
 - [Published installer source](https://github.com/Lucenx9/oxilift/releases/latest/download/setup.sh): The shell script distributed with the latest stable release.
 
 ## AppImage updates
 
 - [Illustrated update guide](https://oxilift.github.io/#update-guide): Updating AppImages, choosing sources, rolling back a kept version and updating Oxilift itself.
-- [Set an AppImage update source](https://oxilift.github.io/#update-sources): GitHub and zsync examples, filename patterns and the manual update path.
+- [Set an AppImage update source](https://oxilift.github.io/#update-sources): GitHub, Codeberg, GitLab, direct HTTPS and zsync examples, filename patterns and the manual update path.
 
 ## Project documentation
 

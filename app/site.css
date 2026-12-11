@@ -564,6 +564,8 @@ p { color: var(--body-text); }
 
 .install h3 { margin: 0 0 .45rem; font-size: 1.25rem; }
 .install p + p { margin-block-start: .75rem; }
+.install p + h3 { margin-block-start: 1.75rem; scroll-margin-block: 1rem; }
+.install .command-line { margin-block: .75rem; background: var(--surface); }
 .install .demo-link { margin-block-start: .4rem; }
 
 .update-guide {
